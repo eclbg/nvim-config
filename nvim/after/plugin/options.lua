@@ -1,6 +1,5 @@
 local opt = vim.opt
 
-
 opt.breakindent = true
 opt.hidden = true
 opt.hlsearch = false
@@ -16,6 +15,8 @@ opt.termguicolors = true
 opt.undofile = true
 opt.updatetime = 250
 opt.cmdheight = 1
+
+vim.cmd [[colorscheme OceanicNext]]
 
 opt.path:remove("/usr/include")
 opt.path:append("**")

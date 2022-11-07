@@ -54,17 +54,31 @@ local function plugins(use)
     end
   })
   use({
-    'nvim-telescope/telescope.nvim',
+    "nvim-telescope/telescope.nvim",
     tag = '0.1.0',
-    requires = {{'nvim-lua/plenary.nvim'}, {"BurntSushi/ripgrep", opt = true}},
+    requires = {{ "nvim-lua/plenary.nvim" }, { "BurntSushi/ripgrep", opt = true }},
     config = function()
       require("telescope").setup()
     end
   })
   use({
     "nvim-treesitter/nvim-treesitter",
-    requires = {{"nvim-treesitter/playground"}}
+    requires = {{ "nvim-treesitter/playground" }}
   })
+  use({
+    "nvim-lualine/lualine.nvim",
+    requires = { 'kyazdani42/nvim-web-devicons', opt = true },
+    config = function()
+      require("lualine").setup({
+        -- options = { theme = "nightfly" }
+      })
+    end
+  })
+
+  -- Colorschemes
+  use({ "bluz71/vim-nightfly-colors" })
+  use({ "mhartington/oceanic-next" })
+  use({ "sainnhe/everforest" })
 
   -- Bootstrap Neovim
   if packer_bootstrap then
