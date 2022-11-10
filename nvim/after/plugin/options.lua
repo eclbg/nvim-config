@@ -2,7 +2,6 @@ local opt = vim.opt
 
 opt.breakindent = true
 opt.hidden = true
-opt.hlsearch = false
 opt.ignorecase = true
 opt.smartcase = true
 opt.laststatus = 2
@@ -15,6 +14,7 @@ opt.termguicolors = true
 opt.undofile = true
 opt.updatetime = 250
 opt.cmdheight = 1
+opt.scrolloff = 4
 
 vim.cmd [[colorscheme OceanicNext]]
 
