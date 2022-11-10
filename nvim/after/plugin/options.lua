@@ -4,6 +4,7 @@ opt.breakindent = true
 opt.hidden = true
 opt.ignorecase = true
 opt.smartcase = true
+opt.hlsearch = false
 opt.laststatus = 2
 opt.mouse = ""
 opt.number = true
