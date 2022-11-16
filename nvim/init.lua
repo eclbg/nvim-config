@@ -7,6 +7,8 @@ _G.NVMM = {}
 
 local packer_bootstrap = false -- Indicate first time installation
 
+vim.g.python3_host_prog = "/Users/ecalabuig/.pyenv/versions/neovim_3.11/bin/python"
+
 -- packer.nvim configuration
 local conf = {
   profile = {
@@ -86,6 +88,9 @@ local function plugins(use)
     require("packer").sync()
   end
 end
+
+-- LSP Config
+require("config.lsp")
 
 -- packer.nvim
 packer_init()
