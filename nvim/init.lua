@@ -76,6 +76,13 @@ local function plugins(use)
       })
     end
   })
+  -- Lua
+  use {
+    "folke/zen-mode.nvim",
+    config = function()
+      require("zen-mode").setup()
+    end
+  }
 
   -- Colorschemes
   use({ "bluz71/vim-nightfly-colors" })
