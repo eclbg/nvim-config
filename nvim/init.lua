@@ -99,6 +99,8 @@ end
 -- LSP Config
 require("config.lsp")
 
+vim.cmd [[command! StartPythonLS lua require('config.lsp.python').start()]]
+
 -- packer.nvim
 packer_init()
 local packer = require("packer")
