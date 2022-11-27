@@ -135,13 +135,14 @@ local function on_attach(client, bufnr)
   keymappings(client, bufnr)
   highlighting(client, bufnr)
   formatting(client, bufnr)
+  -- print("LSP attach complete")
 end
 
 lsp_handlers()
 
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
-    print("LSP Attached")
+    -- print("LSP Attached")
     local bufnr = args.buf
     local client = vim.lsp.get_client_by_id(args.data.client_id)
     on_attach(client, bufnr)
