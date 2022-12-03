@@ -1,6 +1,4 @@
 vim.lsp.set_log_level("DEBUG")
-require("config.lsp.lua")
-require("config.lsp.python")
 
 local api = vim.api
 local keymap = vim.keymap.set
