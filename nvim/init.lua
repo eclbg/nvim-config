@@ -76,7 +76,6 @@ local function plugins(use)
       })
     end
   })
-  -- Lua
   use {
     "folke/zen-mode.nvim",
     config = function()
