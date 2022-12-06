@@ -29,3 +29,5 @@ local start_python_ls = function()
 end
 
 start_python_ls()
+
+vim.keymap.set('n', '<leader>D', 'Oimport pdb; pdb.set_trace()  # fmt: skip<ESC>', {})
