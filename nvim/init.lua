@@ -65,14 +65,15 @@ local function plugins(use)
   })
   use({
     "nvim-treesitter/nvim-treesitter",
-    requires = { { "nvim-treesitter/playground" } }
+    run = ":TSUpdate",
   })
+  use({ "nvim-treesitter/playground" })
   use({
     "nvim-lualine/lualine.nvim",
     requires = { 'kyazdani42/nvim-web-devicons', opt = true },
     config = function()
       require("lualine").setup({
-        -- options = { theme = "nightfly" }
+        options = { theme = "OceanicNext" }
       })
     end
   })
@@ -83,10 +84,22 @@ local function plugins(use)
     end
   })
   use({
+    'shortcuts/no-neck-pain.nvim',
+    config = function()
+      require("no-neck-pain").setup({
+        width = 100,
+        leftPaddingOnly = true
+      })
+    end
+  })
+  use({
     "hrsh7th/nvim-cmp",
     requires = {
       { "hrsh7th/cmp-nvim-lsp" },
-      { "hrsh7th/cmp-buffer" }
+      { "hrsh7th/cmp-nvim-lua" },
+      { "hrsh7th/cmp-buffer" },
+      { "hrsh7th/cmp-path" },
+      { "onsails/lspkind.nvim" }
     },
     config = function()
       require("config.nvim-cmp")
@@ -94,15 +107,45 @@ local function plugins(use)
   })
   use({
     "akinsho/toggleterm.nvim",
-    tag = '2.2.1',
+    tag = 'v2.2.1',
     config = function()
       require("toggleterm").setup({
-        open_mapping = [[<C-\>]],
+        open_mapping = [[<c-t>]],
         direction = "float",
         close_on_exit = true
       })
     end
   })
+  use({
+    "norcalli/nvim-colorizer.lua",
+    config = function()
+      require("colorizer").setup()
+    end
+  })
+  use({
+    'akinsho/bufferline.nvim',
+    tag = "v3.*",
+    requires = 'nvim-tree/nvim-web-devicons',
+    config = function()
+      require("bufferline").setup({
+        options = {
+          numbers = "ordinal",
+          indicator = {
+            style = "icon"
+          },
+          show_buffer_close_icons = false,
+          diagnostics = 'nvim_lsp',
+          hover = {
+            enabled = false
+          }
+        }
+      })
+    end
+  })
+  -- use({
+  --   'python-rope/ropevim',
+  --   ft = "python"
+  -- })
 
   -- Colorschemes
   use({ "bluz71/vim-nightfly-colors" })
@@ -118,11 +161,12 @@ end
 
 -- LSP Config
 require("config.lsp")
-
-vim.cmd [[command! StartPythonLS lua require('config.lsp.python').start()]]
+-- vim.cmd [[command! StartPythonLS lua require('config.lsp.python').start()]]
 
 -- packer.nvim
 packer_init()
 local packer = require("packer")
 packer.init(conf)
 packer.startup(plugins)
+
+require("set")

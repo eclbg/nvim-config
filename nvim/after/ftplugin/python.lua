@@ -4,6 +4,7 @@ vim.bo.softtabstop = 2
 vim.bo.textwidth = 0
 vim.bo.expandtab = true
 vim.bo.autoindent = true
+vim.opt.relativenumber = true
 
 local root_files = {
   "pyproject.toml",
