@@ -88,7 +88,19 @@ local function plugins(use)
     config = function()
       require("no-neck-pain").setup({
         width = 100,
-        leftPaddingOnly = true
+        buffers = {
+          scratchPad = {
+            -- set to `false` to
+            -- disable auto-saving
+            enabled = true,
+            -- set to `nil` to default
+            -- to current working directory
+            -- location = "~/nvim-notes/",
+          },
+          bo = {
+            filetype = "md"
+          },
+        },
       })
     end
   })

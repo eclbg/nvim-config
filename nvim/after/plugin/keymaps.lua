@@ -64,5 +64,8 @@ keymap('n', '<leader>fs', builtin.git_status, {})
 -- Zen Mode
 keymap('n', '<leader>z', ":ZenMode<cr>")
 
+-- NoNeckPain
+keymap('n', '<leader>n', ":NoNeckPain<cr>")
+
 -- Show Highlight group under cursor
 keymap('n', '<leader>h', ':TSHighlightCapturesUnderCursor<CR>', {})
