@@ -142,6 +142,7 @@ local function plugins(use)
       })
     end
   })
+  use({ 'tpope/vim-fugitive' })
   -- use({
   --   'python-rope/ropevim',
   --   ft = "python"
