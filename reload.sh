@@ -1,4 +1,4 @@
-NVIM_CONFIG_PATH=~/.config/nvim-2
+NVIM_CONFIG_PATH=~/.config/nvim
 
 stow --restow --target=$NVIM_CONFIG_PATH/nvim nvim
 
