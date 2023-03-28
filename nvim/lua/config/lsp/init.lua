@@ -1,5 +1,3 @@
-vim.lsp.set_log_level("DEBUG")
-
 local api = vim.api
 local keymap = vim.keymap.set
 
@@ -148,3 +146,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     on_attach(client, bufnr)
   end,
 })
+--
+-- vim.lsp.handlers["textDocument/publishDiagnostics"] = function() end
+
