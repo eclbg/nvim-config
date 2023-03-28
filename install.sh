@@ -1,4 +1,4 @@
-NVIM_CONFIG_PATH=~/.config/nvim-wip
+NVIM_CONFIG_PATH=~/.config/nvim-2
 export NVIM_CONFIG_PATH
 
 rm -rf $NVIM_CONFIG_PATH
