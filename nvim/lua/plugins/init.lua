@@ -71,5 +71,8 @@ return {
     config = function()
       require("config.mini")
     end
+  },
+  {
+    'tpope/vim-obsession',
   }
 }
