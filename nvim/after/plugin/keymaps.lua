@@ -59,6 +59,9 @@ vim.keymap.set('n', '<leader>w', ':lua MiniBufremove.delete()<cr>', {})
 -- Prepopulate search and replace menu with word under cursor
 keymap("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
+-- Clear search highlighted results
+keymap("n", "<leader>/", ":noh<CR>")
+
 -- chmod+x current file
 keymap("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
 
