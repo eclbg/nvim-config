@@ -49,9 +49,10 @@ keymap("n", "<leader>pv", ":E<CR>")
 keymap({ "n", "v" }, "<leader>y", [["+y]])
 keymap("n", "<leader>Y", [["+Y]])
 
--- ctrl+h and ctrl+l to leader between vertical splits
-keymap('n', '<C-h>', '<C-w>h', {})
-keymap('n', '<C-l>', '<C-w>l', {})
+-- ctrl+h and ctrl+l to move between vertical splits
+-- EDIT: Using Navigator for this now, as it integrates with tmux
+-- keymap('n', '<C-h>', '<C-w>h', {})
+-- keymap('n', '<C-l>', '<C-w>l', {})
 
 -- mini.bufremove
 vim.keymap.set('n', '<leader>w', ':lua MiniBufremove.delete()<cr>', {})
