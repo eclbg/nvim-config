@@ -78,6 +78,8 @@ keymap('n', '<leader>fb', builtin.buffers, {})
 keymap('n', '<leader>fh', builtin.help_tags, {})
 keymap('n', '<leader>fr', builtin.lsp_references, {})
 keymap('n', '<leader>fs', builtin.git_status, {})
+keymap('n', '<leader>fm', builtin.keymaps, {})
+
 -- UndoTree
 keymap('n', '<leader>u', vim.cmd.UndotreeToggle, {})
 
