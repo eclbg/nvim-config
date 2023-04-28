@@ -87,5 +87,6 @@ return {
       vim.keymap.set({ 'n', 't' }, '<C-k>', '<CMD>NavigatorUp<CR>')
       vim.keymap.set({ 'n', 't' }, '<C-j>', '<CMD>NavigatorDown<CR>')
     end
-  }
+  },
+  { 'mbbill/undotree'}
 }
