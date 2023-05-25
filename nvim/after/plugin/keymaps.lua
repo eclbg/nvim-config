@@ -50,7 +50,7 @@ keymap({ "n", "v" }, "<leader>y", [["+y]])
 keymap("n", "<leader>Y", [["+Y]])
 
 -- Copy register to system clipboard
-keymap("n", "<leader>cr", ":let @*=@", {desc = "Copy register to system clipboard -> :let @*=@"})
+keymap("n", "<leader>cr", ":let @*=@", { desc = "Copy register to system clipboard -> :let @*=@" })
 
 -- ctrl+h and ctrl+l to move between vertical splits
 -- EDIT: Using Navigator for this now, as it integrates with tmux
