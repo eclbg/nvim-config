@@ -76,9 +76,11 @@ keymap('n', '<leader>fg', builtin.live_grep, {})
 keymap('n', '<leader>fd', builtin.diagnostics, {})
 keymap('n', '<leader>fb', builtin.buffers, {})
 keymap('n', '<leader>fh', builtin.help_tags, {})
-keymap('n', '<leader>fr', builtin.lsp_references, {})
+keymap('n', '<leader>flr', builtin.lsp_references, {})
+keymap('n', '<leader>fls', builtin.lsp_document_symbols, {})
 keymap('n', '<leader>fs', builtin.git_status, {})
 keymap('n', '<leader>fm', builtin.keymaps, {})
+keymap('n', '<leader>fr', builtin.resume, {})
 
 -- UndoTree
 keymap('n', '<leader>u', vim.cmd.UndotreeToggle, {})
