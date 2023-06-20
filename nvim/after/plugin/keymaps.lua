@@ -83,7 +83,13 @@ keymap('n', '<leader>fm', builtin.keymaps, {})
 keymap('n', '<leader>fr', builtin.resume, {})
 
 -- UndoTree
-keymap('n', '<leader>u', vim.cmd.UndotreeToggle, {})
+-- keymap('n', '<leader>u', vim.cmd.UndotreeToggle, {})
+
+-- Toggle Fugitive window
+keymap('n', '<leader>g', vim.cmd.Git, {})
 
 -- NoNeckPain
 keymap('n', '<leader>n', ":NoNeckPain<cr>")
+
+-- ZenMode
+keymap('n', '<leader>z', ":ZenMode<cr>")

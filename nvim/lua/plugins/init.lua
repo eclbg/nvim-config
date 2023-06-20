@@ -8,7 +8,7 @@ return {
     build = ":TSUpdate",
     config = function()
       require("nvim-treesitter.configs").setup {
-        ensure_installed = { "vim", "help", "lua", "python", "bash" },
+        ensure_installed = { "vim", "vimdoc", "lua", "python", "bash" },
         highlight = {
           enable = true,
           additional_vim_regex_highlighting = false,
@@ -17,11 +17,25 @@ return {
       }
     end
   },
+  "nvim-treesitter/playground",
+  "norcalli/nvim-colorizer.lua",
   "tpope/vim-fugitive",
   {
     "shortcuts/no-neck-pain.nvim",
     config = function()
     end
+  },
+  {
+    "folke/zen-mode.nvim",
+    opts = {
+      -- your configuration comes here
+      -- or leave it empty to use the default settings
+      -- refer to the configuration section below
+    --   plugins = {
+    --     gitsigns = { enabled = true },
+    --     tmux = { enabled = true }
+    --   }
+    }
   },
   {
     'akinsho/bufferline.nvim',
@@ -52,6 +66,24 @@ return {
       })
     end
   },
+  { -- LSP Configuration & Plugins
+    'neovim/nvim-lspconfig',
+    dependencies = {
+      -- Automatically install LSPs to stdpath for neovim
+      { 'williamboman/mason.nvim', config = true },
+      'williamboman/mason-lspconfig.nvim',
+
+      -- Useful status updates for LSP
+      -- NOTE: `opts = {}` is the same as calling `require('fidget').setup({})`
+      { 'j-hui/fidget.nvim', opts = {} },
+
+      -- Additional lua configuration, makes nvim stuff amazing!
+      'folke/neodev.nvim',
+    },
+    config = function()
+      require("eclbg.lsp")
+    end
+  },
   {
     "hrsh7th/nvim-cmp",
     dependencies = {
@@ -60,16 +92,18 @@ return {
       { "hrsh7th/cmp-buffer" },
       { "hrsh7th/cmp-path" },
       { "hrsh7th/cmp-cmdline" },
-      { "onsails/lspkind.nvim" }
+      { "onsails/lspkind.nvim" },
+      { "L3MON4D3/LuaSnip" }
     },
     config = function()
-      require("config.nvim-cmp")
+      -- TODO: call cmp config
+      require("eclbg.nvim-cmp")
     end
   },
   {
     "echasnovski/mini.nvim",
     config = function()
-      require("config.mini")
+      require("eclbg.mini")
     end
   },
   {
@@ -88,5 +122,14 @@ return {
       vim.keymap.set({ 'n', 't' }, '<C-j>', '<CMD>NavigatorDown<CR>')
     end
   },
-  { 'mbbill/undotree'}
+  { 'mbbill/undotree' },
+  { -- Add indentation guides even on blank lines
+    'lukas-reineke/indent-blankline.nvim',
+    -- Enable `lukas-reineke/indent-blankline.nvim`
+    -- See `:help indent_blankline.txt`
+    opts = {
+      char = '┊',
+      show_trailing_blankline_indent = false,
+    },
+  },
 }

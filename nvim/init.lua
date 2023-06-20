@@ -21,7 +21,5 @@ vim.g.mapleader = " " -- Make sure to set `mapleader` before lazy so your mappin
 require("lazy").setup("plugins")
 
 -- LSP Config
-require("config.lsp")
+-- require("eclbg.lsp")
 -- vim.cmd [[command! StartPythonLS lua require('config.lsp.python').start()]]
-
-require("options")
