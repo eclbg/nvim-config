@@ -1,5 +1,6 @@
 return {
-  { 'eclbg/oceanic-next', priority = 1000, branch = "eclbg" },
+  { 'eclbg/oceanic-next',        priority = 1000,    branch = "eclbg" },
+  { 'catppuccin/nvim',           name = "catpuccin", priority = 1000 },
   { "sainnhe/everforest" },
   { "bluz71/vim-nightfly-colors" },
   { "rebelot/kanagawa.nvim" },
