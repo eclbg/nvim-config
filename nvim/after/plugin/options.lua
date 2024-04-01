@@ -25,14 +25,14 @@ opt.expandtab = true
 
 opt.formatoptions = opt.formatoptions
   - "a" -- Auto formatting is BAD.
-  - "t" -- Don't auto format my code. I got linters for that.
-  + "c" -- In general, I like it when comments respect textwidth
+  - "t" -- Don't auto wrap my code. I got linters for that.
+  + "c" -- But do autowrap comments to respect textwidth (if set in ftplugin)
   + "q" -- Allow formatting comments w/ gq
   - "o" -- O and o, don't continue comments
-  + "r" -- But do continue when pressing enter.
-  + "n" -- Indent past the formatlistpat, not underneath it.
-  + "j" -- Auto-remove comments if possible.
-  - "2" -- I'm not in gradeschool anymore
+  + "r" -- But do continue comments when pressing enter.
+  + "n" -- Indent past the formatlistpat, not underneath it. For nice numbered lists.
+  + "j" -- Auto-remove comment prefix if possible when joining rows with J
+  - "2" -- I'm not in gradeschool anymore. Indents first line further than the rest. Ew
 
 
 vim.cmd("colorscheme OceanicNext")

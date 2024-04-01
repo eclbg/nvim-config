@@ -1,3 +1,5 @@
+vim.lsp.set_log_level(vim.lsp.log_levels["INFO"])
+
 -- LSP settings.
 --  This function gets run when an LSP connects to a particular buffer.
 local on_attach = function(_, bufnr)
@@ -96,6 +98,36 @@ end
 
 lsp_handlers()
 
+local util = require('lspconfig/util')
+
+local path = util.path
+
+local function get_python_path(workspace)
+  -- Use activated virtualenv.
+  if vim.env.VIRTUAL_ENV then
+    return path.join(vim.env.VIRTUAL_ENV, 'bin', 'python')
+  end
+
+  -- Find and use virtualenv in workspace directory.
+  for _, pattern in ipairs({'*', '.*'}) do
+    local match = vim.fn.glob(path.join(workspace, pattern, 'pyvenv.cfg'))
+    if match ~= '' then
+      return path.join(path.dirname(match), 'bin', 'python')
+    end
+  end
+
+  -- Fallback to system Python.
+  return exepath('python3') or exepath('python') or 'python'
+end
+
+local root_files = {
+  "pyproject.toml",
+  ".git",
+}
+
+local root_dir = vim.fs.dirname(vim.fs.find(root_files, { upward = true })[1])
+
+local python_path = get_python_path(root_dir)
 
 -- Enable the following language servers
 --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
@@ -109,6 +141,27 @@ local servers = {
       workspace = { checkThirdParty = false },
       telemetry = { enable = false },
     },
+  },
+  pylsp = {
+    pylsp = {
+      plugins = {
+        jedi = {
+          environment = python_path
+        },
+        ruff = {
+          enabled = true,
+          -- enabled = false,
+          formatEnabled = true,
+          format = {"I"},
+        },
+        pylsp_mypy = {
+          enabled = true,
+          overrides = { "--python-executable", python_path, true },
+          report_progress = true,
+          -- live_mode = true
+        },
+      }
+    }
   },
 }
 
