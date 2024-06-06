@@ -12,7 +12,7 @@ return {
         ensure_installed = { "vim", "vimdoc", "lua", "python", "bash" },
         highlight = {
           enable = true,
-          additional_vim_regex_highlighting = false,
+          additional_vim_regex_highlighting = {"python"},
         },
         auto_install = true
       }

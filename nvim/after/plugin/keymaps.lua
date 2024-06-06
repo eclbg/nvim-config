@@ -5,6 +5,9 @@ local keymap = vim.keymap.set
 -- keymap("", "<Space>", "<Nop>", { noremap = true, silent = true })
 -- g.mapleader = " "
 
+-- Explicitly keep <C-i> as <C-i>
+keymap('n', '<C-i>', '<C-i>', {})
+
 -- Tab to switch buffers
 keymap('n', '<Tab>', ':bn<cr>', {})
 keymap('n', '<S-Tab>', ':bN<cr>', {})
