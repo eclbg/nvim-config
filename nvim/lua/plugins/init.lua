@@ -1,34 +1,25 @@
 return {
   {
-    'nvim-telescope/telescope.nvim', tag = '0.1.5',
+    'nvim-telescope/telescope.nvim', tag = '0.1.8',
     dependencies = { 'nvim-lua/plenary.nvim', "BurntSushi/ripgrep" },
   },
   {
     "nvim-treesitter/nvim-treesitter",
-    commit = '1938583',
     build = ":TSUpdate",
     config = function()
-      require("nvim-treesitter.configs").setup {
+      local configs = require("nvim-treesitter.configs")
+
+      configs.setup {
         ensure_installed = { "vim", "vimdoc", "lua", "python", "bash" },
         highlight = {
           enable = true,
           additional_vim_regex_highlighting = {"python"},
         },
-        auto_install = true
       }
     end
   },
-  "nvim-treesitter/playground",
   "norcalli/nvim-colorizer.lua",
   "tpope/vim-fugitive",
-  -- Automatically install LSPs to stdpath for neovim
-  -- { 
-  --   'williamboman/mason.nvim',
-  --   config = function()
-  --     require("mason").setup()
-  --   end
-  -- },
-  -- 'williamboman/mason-lspconfig.nvim',
   { -- LSP Configuration & Plugins
     'neovim/nvim-lspconfig',
     dependencies = {
@@ -65,7 +56,6 @@ return {
   },
   {
     'akinsho/bufferline.nvim',
-    version = "3.x",
     dependencies = { 'nvim-tree/nvim-web-devicons' },
     config = function()
       require("bufferline").setup({
