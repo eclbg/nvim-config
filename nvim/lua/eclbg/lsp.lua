@@ -122,6 +122,7 @@ end
 
 local root_files = {
   "pyproject.toml",
+  ".venv",
   ".git",
 }
 
