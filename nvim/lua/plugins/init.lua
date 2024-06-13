@@ -55,6 +55,14 @@ return {
     }
   },
   {
+    "ruifm/gitlinker.nvim",
+    config = function()
+      require("gitlinker").setup({
+        mappings="<leader>ly"
+      })
+    end
+  },
+  {
     'akinsho/bufferline.nvim',
     dependencies = { 'nvim-tree/nvim-web-devicons' },
     config = function()
