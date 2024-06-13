@@ -1,4 +1,4 @@
-NVIM_CONFIG_PATH=~/.config/nvim-lsp3
+NVIM_CONFIG_PATH=~/.config/nvim
 export NVIM_CONFIG_PATH
 
 rm -rf $NVIM_CONFIG_PATH
