@@ -1,6 +1,7 @@
 return {
   {
-    'nvim-telescope/telescope.nvim', tag = '0.1.8',
+    'nvim-telescope/telescope.nvim',
+    tag = '0.1.8',
     dependencies = { 'nvim-lua/plenary.nvim', "BurntSushi/ripgrep" },
   },
   {
@@ -13,7 +14,7 @@ return {
         ensure_installed = { "vim", "vimdoc", "lua", "python", "bash" },
         highlight = {
           enable = true,
-          additional_vim_regex_highlighting = {"python"},
+          additional_vim_regex_highlighting = { "python" },
         },
       }
     end
@@ -24,11 +25,11 @@ return {
     'neovim/nvim-lspconfig',
     dependencies = {
       -- Mason and mason-lspconfig used to be here
-      { 'williamboman/mason.nvim', config = true},
+      { 'williamboman/mason.nvim', config = true },
       'williamboman/mason-lspconfig.nvim',
       -- Useful status updates for LSP
       -- NOTE: `opts = {}` is the same as calling `require('fidget').setup({})`
-      { 'j-hui/fidget.nvim', opts = {} },
+      { 'j-hui/fidget.nvim',       opts = {} },
 
       -- Additional lua configuration, makes nvim stuff amazing!
       'folke/neodev.nvim',
@@ -50,7 +51,7 @@ return {
       -- refer to the configuration section below
       plugins = {
         gitsigns = { enabled = true },
-    --     tmux = { enabled = true }
+        --     tmux = { enabled = true }
       }
     }
   },
@@ -58,7 +59,7 @@ return {
     "ruifm/gitlinker.nvim",
     config = function()
       require("gitlinker").setup({
-        mappings="<leader>ly"
+        mappings = "<leader>ly"
       })
     end
   },
@@ -86,7 +87,15 @@ return {
     dependencies = { 'nvim-tree/nvim-web-devicons' },
     config = function()
       require("lualine").setup({
-        options = { theme = "OceanicNext" }
+        options = { theme = "OceanicNext" },
+        sections = {
+          lualine_a = { 'mode' },
+          lualine_b = { { 'branch', fmt = function(str) return str:sub(1, 20) end }, 'diff', 'diagnostics' },
+          lualine_c = { 'filename' },
+          lualine_x = { 'encoding', 'fileformat', 'filetype' },
+          lualine_y = { 'filesize' },
+          lualine_z = { 'location' },
+        }
       })
     end
   },
@@ -138,11 +147,11 @@ return {
       require("ibl").setup({
         indent = {
           char = '┊',
-        --   show_trailing_blankline_indent = false,
+          --   show_trailing_blankline_indent = false,
         },
         scope = { enabled = false },
       })
     end,
   },
-  {"ellisonleao/glow.nvim", config = true, cmd = "Glow"}
+  { "ellisonleao/glow.nvim", config = true, cmd = "Glow" }
 }
