@@ -149,6 +149,9 @@ local servers = {
         jedi = {
           environment = python_path
         },
+        pycodestyle = {
+          enabled = false,
+        },
         ruff = {
           enabled = true,
           -- enabled = false,
