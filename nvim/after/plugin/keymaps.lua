@@ -39,7 +39,6 @@ keymap("n", "<leader>*", ":vimgrep /\\<<c-r><c-w>\\>/ %<CR>:silent botright cope
 -- Move through quickfix window items
 keymap("n", "<C-n>", ":cn<CR>")
 keymap("n", "<C-p>", ":cp<CR>")
-keymap("n", "<C-g>", ":cc<CR>")
 
 -- Keeps previously yanked text when replacing a visual selection
 -- Not needed in recent versions of nvim. capital P does the same
