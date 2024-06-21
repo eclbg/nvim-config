@@ -95,3 +95,6 @@ keymap('n', '<leader>n', ":NoNeckPain<cr>")
 
 -- ZenMode
 keymap('n', '<leader>z', ":ZenMode<cr>")
+
+-- nvim-treesitter-context
+keymap('n', '<leader>ct', ":TSContextToggle<cr>")

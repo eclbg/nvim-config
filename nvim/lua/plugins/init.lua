@@ -154,5 +154,15 @@ return {
     end,
   },
   { "ellisonleao/glow.nvim", config = true, cmd = "Glow" },
-  { "nvim-treesitter/nvim-treesitter-context" }
+  {
+    "nvim-treesitter/nvim-treesitter-context",
+    config = function()
+      require("treesitter-context").setup({
+        max_lines = 5,
+        multiline_threshold = 5,
+        trim_scope = 'inner'
+      })
+    end
+  },
+  {
 }
