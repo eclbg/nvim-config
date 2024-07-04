@@ -159,7 +159,7 @@ return {
     config = function()
       require("treesitter-context").setup({
         max_lines = 5,
-        multiline_threshold = 5,
+        multiline_threshold = 1,
         trim_scope = 'inner'
       })
     end
