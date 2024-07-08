@@ -30,8 +30,9 @@ keymap("v", "K", ":m '<-2<CR>gv=gv")
 
 -- TODO: make full width quickfix open a function
 -- Open quickfix window full width
-keymap("n", "<leader>qf", ":silent botright copen<CR>", { noremap = true, silent = true })
-keymap({ "n" }, "<leader>qc", ":cclose<CR>", { noremap = true, silent = true })
+keymap("n", "<leader>qfo", ":silent botright copen<CR>", { noremap = true, silent = true })
+keymap({ "n" }, "<leader>qfc", ":cclose<CR>", { noremap = true, silent = true })
+keymap({ "n" }, "<leader>qfr", ":cexpr []<CR>", { noremap = true, silent = true })
 
 -- Search word under cursor, populate quickfix window and open it
 keymap("n", "<leader>*", ":vimgrep /\\<<c-r><c-w>\\>/ %<CR>:silent botright copen<CR>", { noremap = true, silent = true })
