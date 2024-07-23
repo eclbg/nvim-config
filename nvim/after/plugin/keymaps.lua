@@ -37,6 +37,9 @@ keymap({ "n" }, "<leader>qfr", ":cexpr []<CR>", { noremap = true, silent = true 
 -- Search word under cursor, populate quickfix window and open it
 keymap("n", "<leader>*", ":vimgrep /\\<<c-r><c-w>\\>/ %<CR>:silent botright copen<CR>", { noremap = true, silent = true })
 
+-- Close all windows without saving
+keymap("n", "<leader>qqq", ":qa!<CR>", { noremap = true })
+
 -- Move through quickfix window items
 keymap("n", "<C-n>", ":cn<CR>")
 keymap("n", "<C-p>", ":cp<CR>")
