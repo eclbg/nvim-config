@@ -3,6 +3,23 @@ return {
     'nvim-telescope/telescope.nvim',
     tag = '0.1.8',
     dependencies = { 'nvim-lua/plenary.nvim', "BurntSushi/ripgrep" },
+    config = function ()
+      require("telescope").setup({
+        extensions = {
+          aerial = {
+            -- Display symbols as <root>.<parent>.<symbol>
+            show_nesting = {
+              ["_"] = false, -- This key will be the default
+              python = true,
+              json = true, -- You can set the option for specific filetypes
+              yaml = true,
+            },
+            -- Available modes: symbols, lines, both
+            show_columns = "lines",
+          },
+        },
+      })
+    end
   },
   {
     "nvim-treesitter/nvim-treesitter",
@@ -165,4 +182,40 @@ return {
     end
   },
   {
+  {
+    'stevearc/aerial.nvim',
+    opts = {},
+    -- Optional dependencies
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter",
+      "nvim-tree/nvim-web-devicons"
+    },
+    config = function()
+      require("aerial").setup({
+        layout = {
+          default_direction = "prefer_left",
+          placement = "window",
+          width = 30,
+          preserve_equality = true,
+        },
+        manage_folds = true,
+        attach_mode = "global",
+        -- optionally use on_attach to set keymaps when aerial has attached to a buffer
+        on_attach = function(bufnr)
+          -- Jump forwards/backwards with '{' and '}'
+          vim.keymap.set("n", "{", "<cmd>AerialPrev<CR>", { buffer = bufnr })
+          vim.keymap.set("n", "}", "<cmd>AerialNext<CR>", { buffer = bufnr })
+        end,
+      })
+      -- You probably also want to set a keymap to toggle aerial
+      vim.keymap.set("n", "<leader>a", "<cmd>AerialToggle!<CR>")
+    end
+  },
+  {
+    'stevearc/stickybuf.nvim',
+    opts = {},
+    config = function()
+      require("stickybuf").setup()
+    end
+  }
 }
