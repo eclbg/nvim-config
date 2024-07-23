@@ -185,6 +185,47 @@ return {
     end
   },
   {
+    "harrisoncramer/gitlab.nvim",
+    dependencies = {
+      "MunifTanjim/nui.nvim",
+      "nvim-lua/plenary.nvim",
+      "sindrets/diffview.nvim",
+      "stevearc/dressing.nvim",     -- Recommended but not required. Better UI for pickers.
+      "nvim-tree/nvim-web-devicons" -- Recommended but not required. Icons in discussion tree.
+    },
+    enabled = true,
+    build = function() require("gitlab.server").build(true) end, -- Builds the Go binary
+    config = function()
+      local gitlab = require("gitlab")
+      gitlab.setup()
+      vim.keymap.set("n", "<leader>glb", gitlab.choose_merge_request, { desc = "[GitLab] choose_merge_request" })
+      vim.keymap.set("n", "glb", gitlab.choose_merge_request, { desc = "[GitLab] choose_merge_request" })
+      vim.keymap.set("n", "glr", gitlab.review, { desc = "[GitLab] review" })
+      vim.keymap.set("n", "gls", gitlab.summary, { desc = "[GitLab] summary" })
+      vim.keymap.set("n", "glA", gitlab.approve, { desc = "[GitLab] approve" })
+      vim.keymap.set("n", "glR", gitlab.revoke, { desc = "[GitLab] revoke" })
+      vim.keymap.set("n", "glc", gitlab.create_comment, { desc = "[GitLab] create_comment" })
+      vim.keymap.set("v", "glc", gitlab.create_multiline_comment, { desc = "[GitLab] create_multiline_comment" })
+      vim.keymap.set("v", "glC", gitlab.create_comment_suggestion, { desc = "[GitLab] create_comment_suggestion" })
+      vim.keymap.set("n", "glO", gitlab.create_mr, { desc = "[GitLab] create_mr" })
+      vim.keymap.set("n", "glm", gitlab.move_to_discussion_tree_from_diagnostic,
+        { desc = "[GitLab] move_to_discussion_tree_from_diagnostic" })
+      vim.keymap.set("n", "gln", gitlab.create_note, { desc = "[GitLab] create_note" })
+      vim.keymap.set("n", "gld", gitlab.toggle_discussions, { desc = "[GitLab] toggle_discussions" })
+      vim.keymap.set("n", "glaa", gitlab.add_assignee, { desc = "[GitLab] add_assignee" })
+      vim.keymap.set("n", "glad", gitlab.delete_assignee, { desc = "[GitLab] delete_assignee" })
+      vim.keymap.set("n", "glla", gitlab.add_label, { desc = "[GitLab] add_label" })
+      vim.keymap.set("n", "glld", gitlab.delete_label, { desc = "[GitLab] delete_label" })
+      vim.keymap.set("n", "glra", gitlab.add_reviewer, { desc = "[GitLab] add_reviewer" })
+      vim.keymap.set("n", "glrd", gitlab.delete_reviewer, { desc = "[GitLab] delete_reviewer" })
+      vim.keymap.set("n", "glp", gitlab.pipeline, { desc = "[GitLab] pipeline" })
+      vim.keymap.set("n", "glo", gitlab.open_in_browser, { desc = "[GitLab] open_in_browser" })
+      vim.keymap.set("n", "glM", gitlab.merge, { desc = "[GitLab] merge" })
+      vim.keymap.set("n", "glu", gitlab.copy_mr_url, { desc = "[GitLab] copy_mr_url" })
+      vim.keymap.set("n", "glP", gitlab.publish_all_drafts, { desc = "[GitLab] publish_all_drafts" })
+      vim.keymap.set("n", "glD", gitlab.toggle_draft_mode, { desc = "[GitLab] toggle_draft_mode" })
+    end,
+  },
   {
     'stevearc/aerial.nvim',
     opts = {},
