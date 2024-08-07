@@ -243,7 +243,7 @@ return {
           preserve_equality = true,
         },
         manage_folds = true,
-        attach_mode = "global",
+        attach_mode = "window",
         -- optionally use on_attach to set keymaps when aerial has attached to a buffer
         on_attach = function(bufnr)
           -- Jump forwards/backwards with '{' and '}'
