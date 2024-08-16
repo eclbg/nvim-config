@@ -49,7 +49,7 @@ keymap("n", "<C-p>", ":cp<CR>")
 -- keymap("x", "<leader>p", [["_dP]])
 
 -- open netrw
-keymap("n", "<leader>pv", ":E<CR>")
+keymap("n", "<leader>pv", ":Ex<CR>")
 
 -- Yank into system clipboard
 keymap({ "n", "v" }, "<leader>y", [["+y]])
