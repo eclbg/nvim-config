@@ -244,6 +244,10 @@ return {
         },
         manage_folds = true,
         attach_mode = "window",
+        keymaps = {
+          ["<C-j>"] = false,
+          ["<C-k>"] = false,
+        },
         -- optionally use on_attach to set keymaps when aerial has attached to a buffer
         on_attach = function(bufnr)
           -- Jump forwards/backwards with '{' and '}'
