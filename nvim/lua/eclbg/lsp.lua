@@ -163,7 +163,7 @@ local servers = {
           overrides = { "--python-executable", python_path, true },
           report_progress = true,
           live_mode = false,
-          dmypy = true -- run mypy as daemon, which should be faster
+          dmypy = false -- run mypy as daemon, which should be faster
         },
       }
     }
