@@ -20,6 +20,10 @@ keymap('t', 'jk', '<C-\\><C-n>', {})
 keymap("v", "J", ":m '>+1<CR>gv=gv")
 keymap("v", "K", ":m '<-2<CR>gv=gv")
 
+-- n and N always jump to the next or previous search result, regardless of how the search was initiated
+keymap("n", "n", "/<CR>", { desc = "n always jumps to the next search result" })
+keymap("n", "N", "?<CR>", { desc = "N always jumps to the previous search result" })
+
 -- C-E and C-Y also move cursor
 -- keymap("n", "<C-e>", "<C-e>j")
 -- keymap("n", "<C-y>", "<C-y>k")
