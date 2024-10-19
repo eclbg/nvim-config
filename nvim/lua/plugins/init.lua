@@ -277,4 +277,13 @@ return {
       })
     end
   },
+  {
+    {
+      'junegunn/fzf',
+      config = function()
+        -- Only needed when the plugin is added for the first time
+        -- vim.fn['fzf#install']()
+      end
+    }
+  },
 }
