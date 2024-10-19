@@ -184,6 +184,7 @@ return {
       })
     end
   },
+  {"stevearc/dressing"},
   -- {
   --   "harrisoncramer/gitlab.nvim",
   --   dependencies = {
