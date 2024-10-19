@@ -315,6 +315,21 @@ return {
     }
   },
   {
+    'ghostbuster91/nvim-next',
+    config = function()
+      local next_builtins = require('nvim-next.builtins')
+      require("nvim-next").setup({
+       default_mappings = {
+         repeat_style = "directional",
+       },
+       items = {
+         next_builtins.f,
+         next_builtins.t
+       }
+      })
+    end
+  },
+  {
     "yetone/avante.nvim",
     event = "VeryLazy",
     lazy = false,

@@ -37,10 +37,14 @@ local on_attach = function(_, bufnr)
   -- nmap('<leader>wl', function()
   --   print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
   -- end, '[W]orkspace [L]ist Folders')
-  vim.keymap.set("n", "[d", "<cmd>lua vim.diagnostic.goto_prev()<CR>")
-  vim.keymap.set("n", "]d", "<cmd>lua vim.diagnostic.goto_next()<CR>")
-  vim.keymap.set("n", "[e", "<cmd>lua vim.diagnostic.goto_prev({severity = vim.diagnostic.severity.ERROR})<CR>")
-  vim.keymap.set("n", "]e", "<cmd>lua vim.diagnostic.goto_next({severity = vim.diagnostic.severity.ERROR})<CR>")
+
+  -- A bit ugly that we depend on nvim-next here but oh well
+  local next_integrations = require("nvim-next.integrations")
+  local ndiag = next_integrations.diagnostic()
+  vim.keymap.set("n", "[d", ndiag.goto_prev({ severity = vim.diagnostic.severity.WARN }), { desc = "prev diagnostic" })
+  vim.keymap.set("n", "]d", ndiag.goto_next({ severity = vim.diagnostic.severity.WARN }), { desc = "next diagnostic" })
+  vim.keymap.set("n", "[e", ndiag.goto_prev({ severity = vim.diagnostic.severity.ERROR }), { desc = "prev error" })
+  vim.keymap.set("n", "]e", ndiag.goto_next({ severity = vim.diagnostic.severity.ERROR }), { desc = "next error" })
 
   -- Create a command `:Format` local to the LSP buffer
   vim.api.nvim_buf_create_user_command(bufnr, 'Format', function(_)
@@ -51,17 +55,17 @@ end
 
 local function lsp_handlers()
   local diagnostics = {
-    Error = "",
-    Hint = "",
-    Information = "",
+    Error = "",
+    Hint = "",
+    Information = "",
     Question = "",
-    Warning = "",
+    Warning = "",
   }
   local signs = {
     { name = "DiagnosticSignError", text = diagnostics.Error },
-    { name = "DiagnosticSignWarn", text = diagnostics.Warning },
-    { name = "DiagnosticSignHint", text = diagnostics.Hint },
-    { name = "DiagnosticSignInfo", text = diagnostics.Info },
+    { name = "DiagnosticSignWarn",  text = diagnostics.Warning },
+    { name = "DiagnosticSignHint",  text = diagnostics.Hint },
+    { name = "DiagnosticSignInfo",  text = diagnostics.Info },
   }
   for _, sign in ipairs(signs) do
     vim.fn.sign_define(sign.name, { texthl = sign.name, text = sign.text, numhl = sign.name })
@@ -109,7 +113,7 @@ local function get_python_path(workspace)
   end
 
   -- Find and use virtualenv in workspace directory.
-  for _, pattern in ipairs({'*', '.*'}) do
+  for _, pattern in ipairs({ '*', '.*' }) do
     local match = vim.fn.glob(path.join(workspace, pattern, 'pyvenv.cfg'))
     if match ~= '' then
       return path.join(path.dirname(match), 'bin', 'python')
@@ -156,7 +160,7 @@ local servers = {
           enabled = true,
           -- enabled = false,
           formatEnabled = true,
-          format = {"I"},
+          format = { "I" },
         },
         pylsp_mypy = {
           enabled = true,
