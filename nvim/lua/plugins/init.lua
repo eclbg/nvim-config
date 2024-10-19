@@ -22,18 +22,85 @@ return {
     end
   },
   {
+    'ghostbuster91/nvim-next',
+    config = function()
+      local next_builtins = require('nvim-next.builtins')
+      require("nvim-next").setup({
+       default_mappings = {
+         repeat_style = "directional",
+       },
+       items = {
+         next_builtins.f,
+         next_builtins.t
+       }
+      })
+    end
+  },
+  {
+    "nvim-treesitter/nvim-treesitter-textobjects",
+  },
+  {
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
     config = function()
       local configs = require("nvim-treesitter.configs")
-
+      require("nvim-next.integrations").treesitter_textobjects()
+      ---@diagnostic disable-next-line: missing-fields
       configs.setup {
         ensure_installed = { "vim", "vimdoc", "lua", "python", "bash" },
         highlight = {
           enable = true,
           additional_vim_regex_highlighting = { "python" },
         },
+        textobjects = {
+          swap = {
+            enable = true,
+            swap_next = {
+              ["<leader>s"] = "@parameter.inner",
+            },
+            swap_previous = {
+              ["<leader>S"] = "@parameter.inner",
+            },
+          },
+        },
+        -- these movements are cool but very slow
+        nvim_next = {
+          enable = true,
+          textobjects = {
+            move = {
+              enable = true,
+              set_jumps = true, -- whether to set jumps in the jumplist
+              goto_next_start = {
+                ["]m"] = "@function.outer",
+                ["]]"] = { query = "@class.outer", desc = "Next class start" },
+              },
+              goto_next_end = {
+                ["]M"] = "@function.outer",
+                ["]["] = "@class.outer",
+              },
+              goto_previous_start = {
+                ["[m"] = "@function.outer",
+                ["[["] = "@class.outer",
+              },
+              goto_previous_end = {
+                ["[M"] = "@function.outer",
+                ["[]"] = "@class.outer",
+              },
+            },
+          },
+        },
       }
+    end
+  },
+  {
+    "nvim-treesitter/nvim-treesitter-context",
+    config = function()
+      require("treesitter-context").setup({
+        max_lines = 5,
+        multiline_threshold = 1,
+        trim_scope = 'inner',
+        multiwindow = true,
+      })
     end
   },
   "norcalli/nvim-colorizer.lua",
@@ -174,17 +241,6 @@ return {
     end,
   },
   { "ellisonleao/glow.nvim", config = true, cmd = "Glow" },
-  {
-    "nvim-treesitter/nvim-treesitter-context",
-    config = function()
-      require("treesitter-context").setup({
-        max_lines = 5,
-        multiline_threshold = 1,
-        trim_scope = 'inner',
-        multiwindow = true,
-      })
-    end
-  },
   {"stevearc/dressing.nvim"},
   -- {
   --   "harrisoncramer/gitlab.nvim",
@@ -313,21 +369,6 @@ return {
         })
       end
     }
-  },
-  {
-    'ghostbuster91/nvim-next',
-    config = function()
-      local next_builtins = require('nvim-next.builtins')
-      require("nvim-next").setup({
-       default_mappings = {
-         repeat_style = "directional",
-       },
-       items = {
-         next_builtins.f,
-         next_builtins.t
-       }
-      })
-    end
   },
   {
     "yetone/avante.nvim",
