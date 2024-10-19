@@ -104,3 +104,7 @@ keymap('n', '<leader>z', ":ZenMode<cr>")
 
 -- nvim-treesitter-context
 keymap('n', '<leader>ct', ":TSContextToggle<cr>")
+
+-- nvim-tree
+keymap('n', '<leader>t', ":NvimTreeToggle<CR>")
+keymap('n', '<leader>T', ":NvimTreeFindFile<CR>")
