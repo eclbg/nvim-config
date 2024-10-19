@@ -265,5 +265,16 @@ return {
     config = function()
       require("stickybuf").setup()
     end
-  }
+  },
+  {
+    'kevinhwang91/nvim-bqf',
+    config = function()
+      require('bqf').setup({
+        func_map = {
+          prevfile = '',
+          nextfile = ''
+        }
+      })
+    end
+  },
 }
