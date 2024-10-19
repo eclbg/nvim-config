@@ -67,7 +67,8 @@ keymap("n", "<leader>cr", ":let @*=@", { desc = "Copy register to system clipboa
 vim.keymap.set('n', '<leader>w', ':lua MiniBufremove.delete()<cr>', {})
 
 -- Prepopulate search and replace menu with word under cursor
-keymap("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+-- Deprecating as I'm not using it and will use the mapping for swapping treesitter objects
+-- keymap("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
 -- Clear search highlighted results
 keymap("n", "<leader>/", ":noh<CR>", { silent = true })
