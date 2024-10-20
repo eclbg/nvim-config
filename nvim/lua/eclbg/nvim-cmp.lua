@@ -1,5 +1,5 @@
 -- global completion opts
-vim.opt.completeopt = {"menu", "menuone", "noselect"}
+vim.opt.completeopt = { "menu", "menuone", "noselect" }
 
 -- Set up nvim-cmp.
 local cmp = require("cmp")
@@ -29,7 +29,7 @@ cmp.setup({
   sources = cmp.config.sources({
     { name = 'nvim_lsp' },
     { name = 'path' },
-    { name = 'buffer', keyword_length = 4 },
+    { name = 'buffer',  keyword_length = 4 },
   }),
   formatting = {
     format = lspkind.cmp_format({
@@ -48,7 +48,6 @@ cmp.setup({
   }
 })
 
-
 -- Use buffer source for `/` and `?` (if you enabled `native_menu`, this won't work anymore).
 cmp.setup.cmdline({ '/', '?' }, {
   mapping = cmp.mapping.preset.cmdline(),
@@ -61,8 +60,8 @@ cmp.setup.cmdline({ '/', '?' }, {
 cmp.setup.cmdline(':', {
   mapping = cmp.mapping.preset.cmdline(),
   sources = cmp.config.sources({
-    { name = 'path' }
-  },
+      { name = 'path' }
+    },
     {
       { name = 'cmdline', keyword_length = 2 }
     })
