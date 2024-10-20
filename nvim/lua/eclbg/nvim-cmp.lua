@@ -1,3 +1,6 @@
+-- global completion opts
+vim.opt.completeopt = {"menu", "menuone", "noselect"}
+
 -- Set up nvim-cmp.
 local cmp = require("cmp")
 local lspkind = require("lspkind")
@@ -25,9 +28,8 @@ cmp.setup({
   }),
   sources = cmp.config.sources({
     { name = 'nvim_lsp' },
-    { name = 'luasnip' },
     { name = 'path' },
-    { name = 'buffer', keyword_length = 5 },
+    { name = 'buffer', keyword_length = 4 },
   }),
   formatting = {
     format = lspkind.cmp_format({
