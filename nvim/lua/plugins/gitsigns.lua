@@ -39,8 +39,6 @@ return {
         map('n', '<leader>hR', gs.reset_buffer, { desc = ':Gitsigns reset_buffer<CR>'})
         map('n', '<leader>hb', function() gs.blame_line { full = true } end, { desc = ':Gitsigns blame_line<CR>'})
         map('n', '<leader>tb', gs.toggle_current_line_blame, { desc = ':Gitsigns toggle_current_line_blame<CR>'})
-        map('n', '<leader>hd', gs.diffthis, { desc = ':Gitsigns diffthis<CR>'})
-        map('n', '<leader>hD', function() gs.diffthis('~') end)
         map('n', '<leader>td', gs.toggle_deleted, { desc = ':Gitsigns toggle_deleted<CR>'})
 
         -- Text object
