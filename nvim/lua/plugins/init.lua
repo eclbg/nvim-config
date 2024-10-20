@@ -196,11 +196,17 @@ return {
       { "hrsh7th/cmp-cmdline" },
       { "onsails/lspkind.nvim" },
       { "L3MON4D3/LuaSnip" },
+      { "windwp/nvim-autopairs" },
     },
     config = function()
       -- TODO: call cmp config
       require("eclbg.nvim-cmp")
     end
+  },
+  {
+    "windwp/nvim-autopairs",
+    event = "InsertEnter",
+    config = true
   },
   {
     "echasnovski/mini.nvim",
