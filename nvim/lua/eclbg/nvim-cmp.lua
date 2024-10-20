@@ -7,11 +7,6 @@ local lspkind = require("lspkind")
 local luasnip = require("luasnip")
 
 cmp.setup({
-  snippet = {
-    expand = function(args)
-      luasnip.lsp_expand(args.body) -- For `luasnip` users.
-    end,
-  },
   window = {
     -- completion = cmp.config.window.bordered(),
     -- documentation = cmp.config.window.bordered(),
@@ -23,7 +18,11 @@ cmp.setup({
     ['<C-f>'] = cmp.mapping.scroll_docs(4),
     ['<C-w>'] = cmp.mapping.complete(),
     ['<C-e>'] = cmp.mapping.abort(),
-    ['<C-y>'] = cmp.mapping.confirm({ behavior = cmp.ConfirmBehavior.Replace, select = false }), -- Accept currently selected item. Set `select` to `false` to only confirm explicitly selected items.
+    ['<C-y>'] = cmp.mapping.confirm(
+      { behavior = cmp.ConfirmBehavior.Replace, select = false }
+      -- TJ has this enabled only for insert and command mode, not select
+      -- { "i", "c" }
+    ),
     ["<tab>"] = cmp.config.disable,
   }),
   sources = cmp.config.sources({
@@ -46,8 +45,33 @@ cmp.setup({
   },
   experimental = {
     native_menu = false
-  }
+  },
+  -- enable luasnip to handle snippet expansion for nvim-cmp
+  snippet = {
+    expand = function(args)
+      luasnip.lsp_expand(args.body)
+    end,
+  },
 })
+
+local ls = require('luasnip')
+ls.config.set_config({
+  history = false,
+  updateevents = "TextChanged,TextChangedI",
+})
+
+-- set up keymaps for snippet jumps
+vim.keymap.set({ "i", "s" }, "<c-k>", function()
+  if ls.expand_or_jumpable() then
+    ls.expand_or_jump()
+  end
+end, {silent = true})
+vim.keymap.set({ "i", "s" }, "<c-j>", function()
+  if ls.jumpable(-1) then
+    ls.jump(-1)
+  end
+end, {silent = true})
+
 
 -- Use buffer source for `/` and `?` (if you enabled `native_menu`, this won't work anymore).
 cmp.setup.cmdline({ '/', '?' }, {
