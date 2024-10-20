@@ -3,18 +3,21 @@ vim.lsp.set_log_level(vim.lsp.log_levels["INFO"])
 -- LSP settings.
 --  This function gets run when an LSP connects to a particular buffer.
 local on_attach = function(_, bufnr)
-  -- NOTE: Remember that lua is a real programming language, and as such it is possible
-  -- to define small helper and utility functions so you don't have to repeat yourself
-  -- many times.
-  --
-  -- In this case, we create a function that lets us more easily define mappings specific
-  -- for LSP related items. It sets the mode, buffer and description for us each time.
-  local nmap = function(keys, func, desc)
+
+  -- Helper functions for creating keymaps more easily
+  local map = function(mode, keys, func, desc)
     if desc then
       desc = 'LSP: ' .. desc
     end
+    vim.keymap.set(mode, keys, func, { buffer = bufnr, desc = desc })
+  end
 
-    vim.keymap.set('n', keys, func, { buffer = bufnr, desc = desc })
+  local nmap = function(keys, func, desc)
+    map('n', keys, func, desc)
+  end
+
+  local imap = function(keys, func, desc)
+    map('i', keys, func, desc)
   end
 
   nmap('<leader>lr', vim.lsp.buf.rename, '[R]e[n]ame')
@@ -29,6 +32,7 @@ local on_attach = function(_, bufnr)
 
   -- See `:help K` for why this keymap
   nmap('K', vim.lsp.buf.hover, 'Hover Documentation')
+  imap('<C-k>', vim.lsp.buf.signature_help, 'Signature help')
 
   -- Lesser used LSP functionality
   nmap('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
