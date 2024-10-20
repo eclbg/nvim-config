@@ -33,14 +33,15 @@ cmp.setup({
   }),
   formatting = {
     format = lspkind.cmp_format({
-      with_text = true,
-      menu = {
+      -- with_text = true,
+      mode = "symbol_text",
+      menu = ({
         buffer = "[buf]",
         nvim_lsp = "[LSP]",
         nvim_lua = "[api]",
         luasnip = "[snip]",
         path = "[path]",
-      }
+      })
     })
   },
   experimental = {
