@@ -4,7 +4,17 @@ return {
     tag = '0.1.8',
     dependencies = { 'nvim-lua/plenary.nvim', "BurntSushi/ripgrep" },
     config = function ()
+      local actions = require "telescope.actions"
       require("telescope").setup({
+        pickers = {
+          buffers = {
+            mappings = {
+              i = {
+                ["<leader>q"] = actions.delete_buffer + actions.move_to_top,
+              }
+            }
+          }
+        },
         extensions = {
           aerial = {
             -- Display symbols as <root>.<parent>.<symbol>
