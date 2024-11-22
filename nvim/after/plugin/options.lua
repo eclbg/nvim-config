@@ -6,6 +6,7 @@ opt.hidden = true
 opt.ignorecase = true
 opt.smartcase = true
 opt.laststatus = 2
+opt.wrapscan = false
 opt.mouse = "a"
 opt.number = true
 opt.relativenumber = true
