@@ -1,9 +1,11 @@
 set -x
 LAZY_LOCKFILES_BACKUP_DIR=./lazy-lockfile-backups
-NVIM_CONFIG_PATH=~/.config/nvim
+NVIM_APPNAME=nvim
+NVIM_CONFIG_PATH=~/.config/$NVIM_APPNAME
 
 # Backup the old lockfile
-cp $NVIM_CONFIG_PATH/lazy-lock.json "$LAZY_LOCKFILES_BACKUP_DIR/lazy-lock.json.backup.$(date +%F_%R)"
+mkdir -p $LAZY_LOCKFILES_BACKUP_DIR/$NVIM_APPNAME
+cp $NVIM_CONFIG_PATH/lazy-lock.json "$LAZY_LOCKFILES_BACKUP_DIR/$NVIM_APPNAME/lazy-lock.json.backup.$(date +%F_%R)"
 
 # Clear the nvim config directory
 rm -rf $NVIM_CONFIG_PATH
