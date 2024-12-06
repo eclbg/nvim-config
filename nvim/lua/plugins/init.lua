@@ -140,6 +140,18 @@ return {
   },
   "norcalli/nvim-colorizer.lua",
   "tpope/vim-fugitive",
+  {
+    "tpope/vim-rhubarb",
+    dependencies = {
+      "tpope/vim-fugitive"
+    }
+  },
+  {
+    "shumphrey/fugitive-gitlab.vim",
+    dependencies = {
+      "tpope/vim-fugitive"
+    }
+  },
   { -- LSP Configuration & Plugins
     'neovim/nvim-lspconfig',
     dependencies = {
