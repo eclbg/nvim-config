@@ -16,6 +16,9 @@ keymap('n', '<S-Tab>', ':bN<cr>', {})
 keymap('i', 'jk', '<ESC>', {})
 keymap('t', 'jk', '<C-\\><C-n>', {})
 
+-- alt+backspace to delete word in insert mode
+keymap('i', '<Esc><BS>', '<C-w>')
+
 -- Move visual selection up and down
 keymap("v", "J", ":m '>+1<CR>gv=gv")
 keymap("v", "K", ":m '<-2<CR>gv=gv")
