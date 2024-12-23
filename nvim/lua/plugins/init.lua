@@ -221,7 +221,7 @@ return {
     dependencies = { 'nvim-tree/nvim-web-devicons' },
     config = function()
       require("lualine").setup({
-        options = { theme = "OceanicNext" },
+        options = { theme = "onelight" },
         sections = {
           lualine_a = { 'mode' },
           lualine_b = { { 'branch', fmt = function(str) return str:sub(1, 20) end }, 'diff', 'diagnostics' },

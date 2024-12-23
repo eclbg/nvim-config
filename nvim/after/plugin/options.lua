@@ -36,7 +36,7 @@ opt.formatoptions = opt.formatoptions
   - "2" -- I'm not in gradeschool anymore. Indents first line further than the rest. Ew
 
 
-vim.cmd("colorscheme OceanicNext")
+vim.cmd("colorscheme github_light")
 
 opt.path:remove("/usr/include")
 opt.path:append("**")
