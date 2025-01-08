@@ -35,9 +35,6 @@ opt.formatoptions = opt.formatoptions
   + "j" -- Auto-remove comment prefix if possible when joining rows with J
   - "2" -- I'm not in gradeschool anymore. Indents first line further than the rest. Ew
 
-
-vim.cmd("colorscheme github_light")
-
 opt.path:remove("/usr/include")
 opt.path:append("**")
 opt.wildignorecase = true
