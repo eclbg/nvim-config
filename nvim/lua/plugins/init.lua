@@ -3,7 +3,7 @@ return {
     'nvim-telescope/telescope.nvim',
     tag = '0.1.8',
     dependencies = { 'nvim-lua/plenary.nvim', "BurntSushi/ripgrep" },
-    config = function ()
+    config = function()
       local actions = require "telescope.actions"
       require("telescope").setup({
         pickers = {
@@ -21,7 +21,7 @@ return {
             show_nesting = {
               ["_"] = false, -- This key will be the default
               python = true,
-              json = true, -- You can set the option for specific filetypes
+              json = true,   -- You can set the option for specific filetypes
               yaml = true,
             },
             -- Available modes: symbols, lines, both
@@ -36,13 +36,13 @@ return {
     config = function()
       local next_builtins = require('nvim-next.builtins')
       require("nvim-next").setup({
-       default_mappings = {
-         repeat_style = "directional",
-       },
-       items = {
-         next_builtins.f,
-         next_builtins.t
-       }
+        default_mappings = {
+          repeat_style = "directional",
+        },
+        items = {
+          next_builtins.f,
+          next_builtins.t
+        }
       })
     end
   },
@@ -93,8 +93,8 @@ return {
             -- mapping query_strings to modes.
             selection_modes = {
               ['@parameter.outer'] = 'v', -- charwise
-              ['@function.outer'] = 'V', -- linewise
-              ['@class.outer'] = 'V', -- linewise
+              ['@function.outer'] = 'V',  -- linewise
+              ['@class.outer'] = 'V',     -- linewise
             },
           },
         },
@@ -295,7 +295,7 @@ return {
     end,
   },
   { "ellisonleao/glow.nvim", config = true, cmd = "Glow" },
-  {"stevearc/dressing.nvim"},
+  { "stevearc/dressing.nvim" },
   { "sindrets/diffview.nvim" },
   -- {
   --   "harrisoncramer/gitlab.nvim",
@@ -402,7 +402,7 @@ return {
   {
     {
       'nvim-tree/nvim-tree.lua',
-      version= "*",
+      version = "*",
       dependencies = {
         "nvim-tree/nvim-web-devicons",
       },
