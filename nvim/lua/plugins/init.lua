@@ -296,6 +296,7 @@ return {
   },
   { "ellisonleao/glow.nvim", config = true, cmd = "Glow" },
   {"stevearc/dressing.nvim"},
+  { "sindrets/diffview.nvim" },
   -- {
   --   "harrisoncramer/gitlab.nvim",
   --   dependencies = {
