@@ -3,7 +3,6 @@ vim.lsp.set_log_level(vim.lsp.log_levels["INFO"])
 -- LSP settings.
 --  This function gets run when an LSP connects to a particular buffer.
 local on_attach = function(_, bufnr)
-
   -- Helper functions for creating keymaps more easily
   local map = function(mode, keys, func, desc)
     if desc then
@@ -45,8 +44,12 @@ local on_attach = function(_, bufnr)
   -- A bit ugly that we depend on nvim-next here but oh well
   local next_integrations = require("nvim-next.integrations")
   local ndiag = next_integrations.diagnostic()
-  vim.keymap.set("n", "[d", ndiag.goto_prev({ severity = vim.diagnostic.severity.WARN }), { desc = "prev diagnostic" })
-  vim.keymap.set("n", "]d", ndiag.goto_next({ severity = vim.diagnostic.severity.WARN }), { desc = "next diagnostic" })
+  vim.keymap.set("n", "[d",
+    ndiag.goto_prev({ severity = { vim.diagnostic.severity.HINT, vim.diagnostic.severity.ERROR } }),
+    { desc = "prev diagnostic" })
+  vim.keymap.set("n", "]d",
+    ndiag.goto_next({ severity = { vim.diagnostic.severity.HINT, vim.diagnostic.severity.ERROR } }),
+    { desc = "next diagnostic" })
   vim.keymap.set("n", "[e", ndiag.goto_prev({ severity = vim.diagnostic.severity.ERROR }), { desc = "prev error" })
   vim.keymap.set("n", "]e", ndiag.goto_next({ severity = vim.diagnostic.severity.ERROR }), { desc = "next error" })
 
