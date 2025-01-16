@@ -47,7 +47,7 @@ local on_attach = function(_, bufnr)
   vim.keymap.set("n", "[d",
     ndiag.goto_prev({ severity = { vim.diagnostic.severity.HINT, vim.diagnostic.severity.ERROR } }),
     { desc = "prev diagnostic" })
-  vim.keymap.set("n", "]d",
+  vim.keymap.set("n", "[d",
     ndiag.goto_next({ severity = { vim.diagnostic.severity.HINT, vim.diagnostic.severity.ERROR } }),
     { desc = "next diagnostic" })
   vim.keymap.set("n", "[e", ndiag.goto_prev({ severity = vim.diagnostic.severity.ERROR }), { desc = "prev error" })
