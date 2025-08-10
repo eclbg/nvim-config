@@ -135,6 +135,7 @@ return {
         multiline_threshold = 1,
         trim_scope = 'inner',
         multiwindow = true,
+        zindex = 41,
       })
     end
   },
