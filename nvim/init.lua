@@ -29,3 +29,4 @@ require("lazy").setup("plugins")
 -- vim.cmd [[command! StartPythonLS lua require('config.lsp.python').start()]]
 
 require("eclbg.agents")
+require("eclbg.utils")

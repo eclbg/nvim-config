@@ -114,8 +114,12 @@ keymap('n', '<leader>z', ":ZenMode<cr>")
 keymap('n', '<leader>ct', ":TSContextToggle<cr>")
 
 -- nvim-tree
-keymap('n', '<leader>t', ":NvimTreeToggle<CR>")
+keymap('n', '<leader>tt', ":NvimTreeToggle<CR>")
 keymap('n', '<leader>T', ":NvimTreeFindFile<CR>")
+
+-- Custom utils
+keymap('n', '<leader>ty', ":CopyPythonTestPath<CR>", { desc = 'Copy Python test path' })
+keymap('n', '<leader>tvy', ":CopyPythonTestPath verbose<CR>", { desc = 'Copy Python test path (verbose)' })
 
 -- Agents 
 keymap('n', '<leader>pa', ":NewPromptForAmp<CR>")
