@@ -116,3 +116,7 @@ keymap('n', '<leader>ct', ":TSContextToggle<cr>")
 -- nvim-tree
 keymap('n', '<leader>t', ":NvimTreeToggle<CR>")
 keymap('n', '<leader>T', ":NvimTreeFindFile<CR>")
+
+-- Agents 
+keymap('n', '<leader>pa', ":NewPromptForAmp<CR>")
+keymap('v', '<leader>pa', ":'<,'>NewPromptForAmp<CR>")
