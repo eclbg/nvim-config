@@ -100,7 +100,7 @@ end
 M.copy_python_test_path = function(verbose)
   local test_path = M.get_python_test_path()
   if test_path then
-    local pytest_flags = verbose and "-s" or "--quiet --show-capture=no -rA"
+    local pytest_flags = verbose and "-s --log-level=INFO" or "--quiet --show-capture=no -rA"
     local full_command = "TB_TEST_SHARED_ENV=true pytest " .. test_path .. " " .. pytest_flags
     vim.fn.setreg("+", full_command)
     vim.notify("Copied: " .. full_command)
