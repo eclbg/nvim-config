@@ -24,10 +24,7 @@ local on_attach = function(_, bufnr)
   vim.keymap.set('v', '<leader>lca', vim.lsp.buf.code_action, { buffer = bufnr, desc = '[Code] [A]ction range' })
 
   nmap('gd', vim.lsp.buf.definition, '[G]oto [D]efinition')
-  -- nmap('<leader>fr', require('telescope.builtin').lsp_references, '[G]oto [R]eferences')
   nmap('gI', vim.lsp.buf.implementation, '[G]oto [I]mplementation')
-  -- nmap('<leader>ds', require('telescope.builtin').lsp_document_symbols, '[D]ocument [S]ymbols')
-  -- nmap('<leader>ws', require('telescope.builtin').lsp_dynamic_workspace_symbols, '[W]orkspace [S]ymbols')
 
   -- See `:help K` for why this keymap
   nmap('K', vim.lsp.buf.hover, 'Hover Documentation')
@@ -35,11 +32,6 @@ local on_attach = function(_, bufnr)
 
   -- Lesser used LSP functionality
   nmap('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
-  -- nmap('<leader>wa', vim.lsp.buf.add_workspace_folder, '[W]orkspace [A]dd Folder')
-  -- nmap('<leader>wr', vim.lsp.buf.remove_workspace_folder, '[W]orkspace [R]emove Folder')
-  -- nmap('<leader>wl', function()
-  --   print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
-  -- end, '[W]orkspace [L]ist Folders')
 
   -- A bit ugly that we depend on nvim-next here but oh well
   local next_integrations = require("nvim-next.integrations")
@@ -47,7 +39,7 @@ local on_attach = function(_, bufnr)
   vim.keymap.set("n", "[d",
     ndiag.goto_prev({ severity = { vim.diagnostic.severity.HINT, vim.diagnostic.severity.ERROR } }),
     { desc = "prev diagnostic" })
-  vim.keymap.set("n", "[d",
+  vim.keymap.set("n", "]d",
     ndiag.goto_next({ severity = { vim.diagnostic.severity.HINT, vim.diagnostic.severity.ERROR } }),
     { desc = "next diagnostic" })
   vim.keymap.set("n", "[e", ndiag.goto_prev({ severity = vim.diagnostic.severity.ERROR }), { desc = "prev error" })
@@ -110,7 +102,6 @@ end
 lsp_handlers()
 
 local util = require('lspconfig/util')
-
 local path = util.path
 
 local function get_python_path(workspace)
@@ -126,9 +117,6 @@ local function get_python_path(workspace)
       return path.join(path.dirname(match), 'bin', 'python')
     end
   end
-
-  -- Fallback to system Python.
-  -- return exepath('python3') or exepath('python') or 'python'
 end
 
 local root_files = {
@@ -139,46 +127,46 @@ local root_files = {
 }
 
 local root_dir = vim.fs.dirname(vim.fs.find(root_files, { upward = true })[1])
-
 local python_path = get_python_path(root_dir)
 
--- Enable the following language servers
---  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
---
---  Add any additional override configuration in the following tables. They will be passed to
---  the `settings` field of the server config. You must look up that documentation yourself.
+-- Server configurations
+-- Each server can have:
+--   - settings: LSP server settings
+--   - Any other lspconfig options (cmd, filetypes, root_dir, etc.)
 local servers = {
   rust_analyzer = {},
   lua_ls = {
-    Lua = {
-      workspace = { checkThirdParty = false },
-      telemetry = { enable = false },
+    settings = {
+      Lua = {
+        workspace = { checkThirdParty = false },
+        telemetry = { enable = false },
+      },
     },
   },
   pylsp = {
-    pylsp = {
-      plugins = {
-        jedi = {
-          environment = python_path
+    settings = {
+      pylsp = {
+        plugins = {
+          jedi = { environment = python_path },
+          pycodestyle = { enabled = false },
+          ruff = {
+            enabled = true,
+            formatEnabled = true,
+            format = { "I" },
+          },
+          pylsp_mypy = {
+            enabled = true,
+            overrides = { "--python-executable", python_path, true },
+            report_progress = true,
+            live_mode = false,
+            dmypy = false,
+          },
         },
-        pycodestyle = {
-          enabled = false,
-        },
-        ruff = {
-          enabled = true,
-          -- enabled = false,
-          formatEnabled = true,
-          format = { "I" },
-        },
-        pylsp_mypy = {
-          enabled = true,
-          overrides = { "--python-executable", python_path, true },
-          report_progress = true,
-          live_mode = false,
-          dmypy = false -- run mypy as daemon, which should be faster
-        },
-      }
-    }
+      },
+    },
+  },
+  clangd = {
+    cmd = { "/opt/homebrew/opt/llvm@18/bin/clangd" },
   },
 }
 
@@ -198,10 +186,13 @@ mason_lspconfig.setup {
 
 mason_lspconfig.setup_handlers {
   function(server_name)
-    require('lspconfig')[server_name].setup {
+    local server_opts = servers[server_name] or {}
+    local opts = vim.tbl_deep_extend("force", {
       capabilities = capabilities,
       on_attach = on_attach,
-      settings = servers[server_name],
-    }
+    }, server_opts)
+
+    require('lspconfig')[server_name].setup(opts)
   end,
 }
+
