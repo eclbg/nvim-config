@@ -64,7 +64,7 @@ local function lsp_handlers()
     { name = "DiagnosticSignError", text = diagnostics.Error },
     { name = "DiagnosticSignWarn",  text = diagnostics.Warning },
     { name = "DiagnosticSignHint",  text = diagnostics.Hint },
-    { name = "DiagnosticSignInfo",  text = diagnostics.Info },
+    { name = "DiagnosticSignInfo",  text = diagnostics.Information },
   }
   for _, sign in ipairs(signs) do
     vim.fn.sign_define(sign.name, { texthl = sign.name, text = sign.text, numhl = sign.name })
@@ -101,20 +101,17 @@ end
 
 lsp_handlers()
 
-local util = require('lspconfig/util')
-local path = util.path
-
 local function get_python_path(workspace)
   -- Use activated virtualenv.
   if vim.env.VIRTUAL_ENV then
-    return path.join(vim.env.VIRTUAL_ENV, 'bin', 'python')
+    return vim.fs.joinpath(vim.env.VIRTUAL_ENV, 'bin', 'python')
   end
 
   -- Find and use virtualenv in workspace directory.
   for _, pattern in ipairs({ '*', '.*' }) do
-    local match = vim.fn.glob(path.join(workspace, pattern, 'pyvenv.cfg'))
+    local match = vim.fn.glob(vim.fs.joinpath(workspace, pattern, 'pyvenv.cfg'))
     if match ~= '' then
-      return path.join(path.dirname(match), 'bin', 'python')
+      return vim.fs.joinpath(vim.fs.dirname(match), 'bin', 'python')
     end
   end
 end
@@ -126,7 +123,8 @@ local root_files = {
   ".git",
 }
 
-local root_dir = vim.fs.dirname(vim.fs.find(root_files, { upward = true })[1])
+local root_match = vim.fs.find(root_files, { upward = true })[1]
+local root_dir = root_match and vim.fs.dirname(root_match) or vim.uv.cwd()
 local python_path = get_python_path(root_dir)
 
 -- Server configurations
@@ -184,14 +182,12 @@ mason_lspconfig.setup {
   ensure_installed = vim.tbl_keys(servers),
 }
 
-mason_lspconfig.setup_handlers {
-  function(server_name)
-    local server_opts = servers[server_name] or {}
-    local opts = vim.tbl_deep_extend("force", {
-      capabilities = capabilities,
-      on_attach = on_attach,
-    }, server_opts)
+for server_name, server_opts in pairs(servers) do
+  local opts = vim.tbl_deep_extend("force", {
+    capabilities = capabilities,
+    on_attach = on_attach,
+  }, server_opts)
 
-    require('lspconfig')[server_name].setup(opts)
-  end,
-}
+  vim.lsp.config(server_name, opts)
+  vim.lsp.enable(server_name)
+end
