@@ -1,4 +1,4 @@
-vim.lsp.set_log_level(vim.lsp.log_levels["INFO"])
+vim.lsp.log.set_level(vim.log.levels.INFO)
 
 -- LSP settings.
 --  This function gets run when an LSP connects to a particular buffer.
@@ -195,4 +195,3 @@ mason_lspconfig.setup_handlers {
     require('lspconfig')[server_name].setup(opts)
   end,
 }
-
