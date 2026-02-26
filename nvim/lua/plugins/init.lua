@@ -409,6 +409,7 @@ return {
       },
       config = function()
         require("nvim-tree").setup({
+          hijack_netrw = false,
           sort = {
             sorter = "case_sensitive",
           },
