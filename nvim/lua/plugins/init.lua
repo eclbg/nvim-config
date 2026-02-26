@@ -48,83 +48,71 @@ return {
   },
   {
     "nvim-treesitter/nvim-treesitter-textobjects",
+    config = function()
+      require("nvim-treesitter-textobjects").setup({
+        select = {
+          lookahead = true,
+          selection_modes = {
+            ["@parameter.outer"] = "v",
+            ["@function.outer"] = "V",
+            ["@class.outer"] = "V",
+          },
+        },
+        move = {
+          set_jumps = true,
+        },
+      })
+
+      local select = require("nvim-treesitter-textobjects.select")
+      vim.keymap.set({ "x", "o" }, "am", function() select.select_textobject("@function.outer", "textobjects") end)
+      vim.keymap.set({ "x", "o" }, "im", function() select.select_textobject("@function.inner", "textobjects") end)
+      vim.keymap.set({ "x", "o" }, "ac", function() select.select_textobject("@class.outer", "textobjects") end)
+      vim.keymap.set({ "x", "o" }, "ic", function() select.select_textobject("@class.inner", "textobjects") end)
+      vim.keymap.set({ "x", "o" }, "as", function() select.select_textobject("@local.scope", "locals") end)
+
+      local swap = require("nvim-treesitter-textobjects.swap")
+      vim.keymap.set("n", "<leader>s", function() swap.swap_next("@parameter.inner") end)
+      vim.keymap.set("n", "<leader>S", function() swap.swap_previous("@parameter.inner") end)
+
+      local move = require("nvim-treesitter-textobjects.move")
+      vim.keymap.set({ "n", "x", "o" }, "]m", function() move.goto_next_start("@function.outer", "textobjects") end)
+      vim.keymap.set({ "n", "x", "o" }, "]]", function() move.goto_next_start("@class.outer", "textobjects") end)
+      vim.keymap.set({ "n", "x", "o" }, "]M", function() move.goto_next_end("@function.outer", "textobjects") end)
+      vim.keymap.set({ "n", "x", "o" }, "][", function() move.goto_next_end("@class.outer", "textobjects") end)
+      vim.keymap.set({ "n", "x", "o" }, "[m", function() move.goto_previous_start("@function.outer", "textobjects") end)
+      vim.keymap.set({ "n", "x", "o" }, "[[", function() move.goto_previous_start("@class.outer", "textobjects") end)
+      vim.keymap.set({ "n", "x", "o" }, "[M", function() move.goto_previous_end("@function.outer", "textobjects") end)
+      vim.keymap.set({ "n", "x", "o" }, "[]", function() move.goto_previous_end("@class.outer", "textobjects") end)
+    end,
   },
   {
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
     config = function()
-      local configs = require("nvim-treesitter.configs")
-      require("nvim-next.integrations").treesitter_textobjects()
-      ---@diagnostic disable-next-line: missing-fields
-      configs.setup {
-        ensure_installed = { "vim", "vimdoc", "lua", "python", "bash" },
-        highlight = {
-          enable = true,
-          additional_vim_regex_highlighting = { "python" },
-        },
-        textobjects = {
-          swap = {
-            enable = true,
-            swap_next = {
-              ["<leader>s"] = "@parameter.inner",
-            },
-            swap_previous = {
-              ["<leader>S"] = "@parameter.inner",
-            },
-          },
-          select = {
-            enable = true,
-            -- Automatically jump forward to textobj, similar to targets.vim
-            keymaps = {
-              -- You can use the capture groups defined in textobjects.scm
-              ["am"] = "@function.outer", -- m for method
-              ["im"] = "@function.inner", -- m for method
-              ["ac"] = "@class.outer",
-              ["ic"] = "@class.inner",
-              -- You can also use captures from other query groups like `locals.scm`
-              ["as"] = { query = "@local.scope", query_group = "locals", desc = "Select language scope" },
-            },
-            -- You can choose the select mode (default is charwise 'v')
-            --
-            -- Can also be a function which gets passed a table with the keys
-            -- * query_string: eg '@function.inner'
-            -- * method: eg 'v' or 'o'
-            -- and should return the mode ('v', 'V', or '<c-v>') or a table
-            -- mapping query_strings to modes.
-            selection_modes = {
-              ['@parameter.outer'] = 'v', -- charwise
-              ['@function.outer'] = 'V',  -- linewise
-              ['@class.outer'] = 'V',     -- linewise
-            },
-          },
-        },
-        -- these movements are cool but very slow
-        nvim_next = {
-          enable = true,
-          textobjects = {
-            move = {
-              enable = true,
-              set_jumps = true, -- whether to set jumps in the jumplist
-              goto_next_start = {
-                ["]m"] = "@function.outer",
-                ["]]"] = { query = "@class.outer", desc = "Next class start" },
-              },
-              goto_next_end = {
-                ["]M"] = "@function.outer",
-                ["]["] = "@class.outer",
-              },
-              goto_previous_start = {
-                ["[m"] = "@function.outer",
-                ["[["] = "@class.outer",
-              },
-              goto_previous_end = {
-                ["[M"] = "@function.outer",
-                ["[]"] = "@class.outer",
-              },
-            },
-          },
-        },
-      }
+      local treesitter = require("nvim-treesitter")
+      treesitter.setup()
+
+      local required_parsers = { "vim", "vimdoc", "lua", "python", "bash" }
+      local installed = treesitter.get_installed("parsers")
+      local missing = vim.tbl_filter(function(parser)
+        return not vim.tbl_contains(installed, parser)
+      end, required_parsers)
+
+      if #missing > 0 then
+        treesitter.install(missing, { summary = true })
+      end
+
+      local treesitter_start_group = vim.api.nvim_create_augroup("EclbgTreesitterStart", { clear = true })
+      vim.api.nvim_create_autocmd("FileType", {
+        group = treesitter_start_group,
+        callback = function(args)
+          pcall(vim.treesitter.start, args.buf)
+
+          if vim.bo[args.buf].filetype == "python" then
+            vim.bo[args.buf].syntax = "python"
+          end
+        end,
+      })
     end
   },
   {
@@ -158,7 +146,7 @@ return {
     dependencies = {
       -- Mason and mason-lspconfig used to be here
       { 'williamboman/mason.nvim', config = true },
-      'williamboman/mason-lspconfig.nvim',
+      { 'williamboman/mason-lspconfig.nvim', version = "^1.0" },
       -- Useful status updates for LSP
       -- NOTE: `opts = {}` is the same as calling `require('fidget').setup({})`
       { 'j-hui/fidget.nvim',       opts = {} },
