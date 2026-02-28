@@ -33,17 +33,34 @@ local on_attach = function(_, bufnr)
   -- Lesser used LSP functionality
   nmap('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
-  -- A bit ugly that we depend on nvim-next here but oh well
-  local next_integrations = require("nvim-next.integrations")
-  local ndiag = next_integrations.diagnostic()
-  vim.keymap.set("n", "[d",
-    ndiag.goto_prev({ severity = { vim.diagnostic.severity.HINT, vim.diagnostic.severity.ERROR } }),
-    { desc = "prev diagnostic" })
-  vim.keymap.set("n", "]d",
-    ndiag.goto_next({ severity = { vim.diagnostic.severity.HINT, vim.diagnostic.severity.ERROR } }),
-    { desc = "next diagnostic" })
-  vim.keymap.set("n", "[e", ndiag.goto_prev({ severity = vim.diagnostic.severity.ERROR }), { desc = "prev error" })
-  vim.keymap.set("n", "]e", ndiag.goto_next({ severity = vim.diagnostic.severity.ERROR }), { desc = "next error" })
+  local move = require("nvim-next.move")
+  local on_jump = function(_, jump_bufnr)
+    vim.diagnostic.open_float({
+      bufnr = jump_bufnr,
+      scope = 'cursor',
+      focus = false,
+    })
+  end
+
+  local prev_diagnostic, next_diagnostic = move.make_repeatable_pair(
+    function() vim.diagnostic.jump({ count = -1, on_jump = on_jump }) end,
+    function() vim.diagnostic.jump({ count = 1, on_jump = on_jump }) end
+  )
+  local prev_warning, next_warning = move.make_repeatable_pair(
+    function() vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.WARN, on_jump = on_jump }) end,
+    function() vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.WARN, on_jump = on_jump }) end
+  )
+  local prev_error, next_error = move.make_repeatable_pair(
+    function() vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR, on_jump = on_jump }) end,
+    function() vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR, on_jump = on_jump }) end
+  )
+
+  vim.keymap.set("n", "[d", prev_diagnostic, { desc = "prev diagnostic" })
+  vim.keymap.set("n", "]d", next_diagnostic, { desc = "next diagnostic" })
+  vim.keymap.set("n", "[w", prev_warning, { desc = "prev warning" })
+  vim.keymap.set("n", "]w", next_warning, { desc = "next warning" })
+  vim.keymap.set("n", "[e", prev_error, { desc = "prev error" })
+  vim.keymap.set("n", "]e", next_error, { desc = "next error" })
 
   -- Create a command `:Format` local to the LSP buffer
   vim.api.nvim_buf_create_user_command(bufnr, 'Format', function(_)
