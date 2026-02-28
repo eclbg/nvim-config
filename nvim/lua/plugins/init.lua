@@ -146,7 +146,7 @@ return {
     dependencies = {
       -- Mason and mason-lspconfig used to be here
       { 'williamboman/mason.nvim', config = true },
-      { 'williamboman/mason-lspconfig.nvim', version = "^1.0" },
+      { 'williamboman/mason-lspconfig.nvim' },
       -- Useful status updates for LSP
       -- NOTE: `opts = {}` is the same as calling `require('fidget').setup({})`
       { 'j-hui/fidget.nvim',       opts = {} },
