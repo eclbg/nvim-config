@@ -369,7 +369,11 @@ local servers = {
       },
     },
   },
-  ty = {},
+  ty = {
+    cmd = { 'ty', 'server' },
+    filetypes = { 'python' },
+    root_markers = { 'pyproject.toml', '.git' },
+  },
   ruff = {
     cmd = get_ruff_cmd(root_dir),
     on_new_config = function(new_config, new_root_dir)
