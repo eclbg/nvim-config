@@ -33,5 +33,3 @@ fi
 
 # Copy the new lockfile
 cp $NVIM_CONFIG_PATH/lazy-lock.json .
-
-# stow --restow --target=$NVIM_CONFIG_PATH/nvim nvim
