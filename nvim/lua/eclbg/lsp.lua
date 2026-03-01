@@ -58,25 +58,18 @@ local on_attach = function(client, bufnr)
   nmap('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
   local move = require("nvim-next.move")
-  local on_jump = function(_, jump_bufnr)
-    vim.diagnostic.open_float({
-      bufnr = jump_bufnr,
-      scope = 'cursor',
-      focus = false,
-    })
-  end
 
   local prev_diagnostic, next_diagnostic = move.make_repeatable_pair(
-    function() vim.diagnostic.jump({ count = -1, on_jump = on_jump }) end,
-    function() vim.diagnostic.jump({ count = 1, on_jump = on_jump }) end
+    function() vim.diagnostic.jump({ count = -1 }) end,
+    function() vim.diagnostic.jump({ count = 1 }) end
   )
   local prev_warning, next_warning = move.make_repeatable_pair(
-    function() vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.WARN, on_jump = on_jump }) end,
-    function() vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.WARN, on_jump = on_jump }) end
+    function() vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.WARN }) end,
+    function() vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.WARN }) end
   )
   local prev_error, next_error = move.make_repeatable_pair(
-    function() vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR, on_jump = on_jump }) end,
-    function() vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR, on_jump = on_jump }) end
+    function() vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR }) end,
+    function() vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR }) end
   )
 
   vim.keymap.set("n", "[d", prev_diagnostic, { desc = "prev diagnostic" })
@@ -105,50 +98,21 @@ local on_attach = function(client, bufnr)
 end
 
 local function lsp_handlers()
-  local diagnostics = {
-    Error = "",
-    Hint = "",
-    Information = "",
-    Question = "",
-    Warning = "",
-  }
-  local signs = {
-    { name = "DiagnosticSignError", text = diagnostics.Error },
-    { name = "DiagnosticSignWarn",  text = diagnostics.Warning },
-    { name = "DiagnosticSignHint",  text = diagnostics.Hint },
-    { name = "DiagnosticSignInfo",  text = diagnostics.Information },
-  }
-  for _, sign in ipairs(signs) do
-    vim.fn.sign_define(sign.name, { texthl = sign.name, text = sign.text, numhl = sign.name })
-  end
-
-  -- LSP handlers configuration
-  local config = {
+  vim.diagnostic.config({
+    signs = true,
+    virtual_text = { spacing = 4, prefix = "●" },
+    underline = true,
+    update_in_insert = false,
+    severity_sort = true,
     float = {
       focusable = true,
       style = "minimal",
       border = "rounded",
+      source = "always",
+      header = "",
+      prefix = "",
     },
-
-    diagnostic = {
-      signs = {
-        active = signs,
-      },
-      underline = true,
-      update_in_insert = false,
-      severity_sort = true,
-      float = {
-        focusable = true,
-        style = "minimal",
-        border = "rounded",
-        source = "always",
-        header = "",
-        prefix = "",
-      },
-    },
-  }
-
-  vim.diagnostic.config(config.diagnostic)
+  })
 end
 
 lsp_handlers()
