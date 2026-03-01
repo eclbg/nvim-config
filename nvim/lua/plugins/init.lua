@@ -340,6 +340,11 @@ return {
         },
         manage_folds = true,
         attach_mode = "window",
+        treesitter = {
+          update_delay = 300,
+        },
+        disable_max_lines = 0,
+        disable_max_size = 0,
         keymaps = {
           ["<C-j>"] = false,
           ["<C-k>"] = false,
