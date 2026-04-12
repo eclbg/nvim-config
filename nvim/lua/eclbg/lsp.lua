@@ -301,8 +301,13 @@ end
 --   - settings: LSP server settings
 --   - Any other lspconfig options (cmd, filetypes, root_dir, etc.)
 local servers = {
-  rust_analyzer = {},
+  rust_analyzer = {
+    filetypes = { 'rust' },
+    root_markers = { 'Cargo.toml', 'rust-project.json', '.git' },
+  },
   lua_ls = {
+    filetypes = { 'lua' },
+    root_markers = { '.luarc.json', '.luarc.jsonc', '.git' },
     settings = {
       Lua = {
         workspace = { checkThirdParty = false },
@@ -340,12 +345,16 @@ local servers = {
   },
   ruff = {
     cmd = get_ruff_cmd(root_dir),
+    filetypes = { 'python' },
+    root_markers = { 'pyproject.toml', 'ruff.toml', '.ruff.toml', '.git' },
     on_new_config = function(new_config, new_root_dir)
       new_config.cmd = get_ruff_cmd(new_root_dir)
     end,
   },
   clangd = {
     cmd = { "/opt/homebrew/opt/llvm@18/bin/clangd" },
+    filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda', 'proto' },
+    root_markers = { 'compile_commands.json', 'compile_flags.txt', '.git' },
   },
 }
 
