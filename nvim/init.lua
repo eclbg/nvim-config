@@ -22,7 +22,13 @@ vim.opt.rtp:prepend(lazypath)
 vim.keymap.set("", "<Space>", "<Nop>", { noremap = true, silent = true })
 vim.g.mapleader = " " -- Make sure to set `mapleader` before lazy so your mappings are correct
 
-require("lazy").setup("plugins")
+require("lazy").setup("plugins", {
+  performance = {
+    rtp = {
+      reset = false,
+    },
+  },
+})
 
 -- LSP Config
 -- require("eclbg.lsp")
