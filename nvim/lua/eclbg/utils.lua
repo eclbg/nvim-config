@@ -2,9 +2,6 @@ local M = {}
 
 -- Generate Python test path in the format: path/to/file.py::ClassName::method_name
 M.get_python_test_path = function()
-  local ts_utils = require("nvim-treesitter.ts_utils")
-  local parsers = require("nvim-treesitter.parsers")
-
   -- Check if we're in a Python file
   if vim.bo.filetype ~= "python" then
     return nil
@@ -36,7 +33,7 @@ M.get_python_test_path = function()
   end
 
   -- Get the parser for the current buffer
-  local parser = parsers.get_parser()
+  local parser = vim.treesitter.get_parser(0, "python")
   if not parser then
     return nil
   end
@@ -48,7 +45,7 @@ M.get_python_test_path = function()
   end
 
   -- Get current node at cursor
-  local node = ts_utils.get_node_at_cursor()
+  local node = vim.treesitter.get_node({ bufnr = 0, lang = "python" })
   if not node then
     return nil
   end
