@@ -73,6 +73,27 @@ keymap("n", "<leader>cr", ":let @*=@", { desc = "Copy register to system clipboa
 -- mini.bufremove
 vim.keymap.set('n', '<leader>w', ':lua MiniBufremove.delete()<cr>', {})
 
+-- tmux-like zoom: <C-w>z opens current buffer in a dedicated zoom tab,
+-- toggles off when pressed inside the zoom tab, and replaces the zoom tab
+-- if pressed from another tab so tabs never accumulate.
+-- Doesn't survive session save + restore
+local zoom_tab = nil
+local function toggle_zoom()
+  local cur_tab = vim.api.nvim_get_current_tabpage()
+  if zoom_tab and vim.api.nvim_tabpage_is_valid(zoom_tab) then
+    if cur_tab == zoom_tab then
+      vim.cmd('tabclose')
+      zoom_tab = nil
+      return
+    end
+    vim.api.nvim_set_current_tabpage(zoom_tab)
+    vim.cmd('tabclose')
+  end
+  vim.cmd('tab split')
+  zoom_tab = vim.api.nvim_get_current_tabpage()
+end
+keymap('n', '<C-w>z', toggle_zoom, { desc = 'Toggle tmux-like zoom (single tab)' })
+
 -- Prepopulate search and replace menu with word under cursor
 -- Deprecating as I'm not using it and will use the mapping for swapping treesitter objects
 -- keymap("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
