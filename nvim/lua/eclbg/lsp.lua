@@ -339,9 +339,14 @@ local servers = {
     },
   },
   ty = {
-    cmd = { 'ty', 'server' },
+    cmd = { vim.fn.expand('~/.local/bin/ty'), 'server' },
     filetypes = { 'python' },
     root_markers = { 'pyproject.toml', '.git' },
+    settings = {
+      ty = {
+        diagnosticMode = 'openFilesOnly',
+      },
+    },
   },
   ruff = {
     cmd = get_ruff_cmd(root_dir),
