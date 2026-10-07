@@ -6,6 +6,7 @@ return {
     config = function()
       local actions = require "telescope.actions"
       local action_state = require "telescope.actions.state"
+      local exclusions = require "eclbg.telescope_exclusions"
       -- Reveal long paths without moving focus away from the search prompt.
       local function jump_results(command)
         return function(prompt_bufnr)
@@ -21,6 +22,7 @@ return {
         pickers = {
           find_files = {
             attach_mappings = function(prompt_bufnr, map)
+              exclusions.attach(prompt_bufnr)
               local picker = action_state.get_current_picker(prompt_bufnr)
               local set_selection = picker.set_selection
               -- Telescope resets the results cursor to column zero on selection changes.
@@ -45,6 +47,9 @@ return {
               map({ "i", "n" }, "<C-e>", results_end)
               return true
             end,
+          },
+          live_grep = {
+            attach_mappings = exclusions.attach,
           },
           buffers = {
             mappings = {
