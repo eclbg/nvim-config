@@ -5,8 +5,47 @@ return {
     dependencies = { 'nvim-lua/plenary.nvim', "BurntSushi/ripgrep" },
     config = function()
       local actions = require "telescope.actions"
+      local action_state = require "telescope.actions.state"
+      -- Reveal long paths without moving focus away from the search prompt.
+      local function jump_results(command)
+        return function(prompt_bufnr)
+          local picker = action_state.get_current_picker(prompt_bufnr)
+          vim.api.nvim_win_call(picker.results_win, function()
+            vim.cmd("normal! " .. command)
+          end)
+        end
+      end
+      local results_start = jump_results("0zs") -- First character at the left edge.
+      local results_end = jump_results("$ze") -- Last character at the right edge.
       require("telescope").setup({
         pickers = {
+          find_files = {
+            attach_mappings = function(prompt_bufnr, map)
+              local picker = action_state.get_current_picker(prompt_bufnr)
+              local set_selection = picker.set_selection
+              -- Telescope resets the results cursor to column zero on selection changes.
+              -- Preserve horizontal scroll so neighboring filenames stay easy to compare.
+              picker.set_selection = function(self, row)
+                local leftcol = vim.api.nvim_win_call(self.results_win, function()
+                  return vim.fn.winsaveview().leftcol
+                end)
+                set_selection(self, row)
+                if leftcol > 0 then
+                  vim.api.nvim_win_call(self.results_win, function()
+                    local view = vim.fn.winsaveview()
+                    -- Keep the cursor within the restored view so redraw does not reset it.
+                    view.col = math.max(0, vim.fn.virtcol2col(self.results_win, view.lnum, leftcol + 1) - 1)
+                    view.leftcol = leftcol
+                    vim.fn.winrestview(view)
+                  end)
+                end
+              end
+              -- Arrow-free beginning/end shortcuts; Alt scrolling is used elsewhere.
+              map({ "i", "n" }, "<C-a>", results_start)
+              map({ "i", "n" }, "<C-e>", results_end)
+              return true
+            end,
+          },
           buffers = {
             mappings = {
               i = {
