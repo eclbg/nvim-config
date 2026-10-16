@@ -342,7 +342,23 @@ return {
   {
     "numToStr/Navigator.nvim",
     config = function()
-      require("Navigator").setup()
+      local mux = 'auto'
+      -- Prefer the inner multiplexer when tmux is running inside Rex.
+      if vim.env.REX_BLOCK and not (vim.env.TMUX and vim.env.TMUX_PANE) then
+        local directions = { h = 'left', j = 'down', k = 'up', l = 'right', p = 'prev' }
+        mux = {
+          navigate = function(_, direction)
+            local output = vim.fn.system({
+              'rex', '--autostart=false', '--timeout=1s',
+              'focus', directions[direction],
+            })
+            if vim.v.shell_error ~= 0 then
+              vim.notify('Navigator: Rex focus failed: ' .. output, vim.log.levels.WARN)
+            end
+          end,
+        }
+      end
+      require("Navigator").setup({ mux = mux })
       vim.keymap.set({ 'v', 'n', 't' }, '<C-h>', '<CMD>NavigatorLeft<CR>')
       vim.keymap.set({ 'v', 'n', 't' }, '<C-l>', '<CMD>NavigatorRight<CR>')
       vim.keymap.set({ 'v', 'n', 't' }, '<C-k>', '<CMD>NavigatorUp<CR>')
