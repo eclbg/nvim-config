@@ -1,4 +1,8 @@
--- vim.g.python3_host_prog = "/Users/ecalabuig/.pyenv/versions/neovim_3.11/bin/python"
+-- Disable Python plugin hosts and their synchronous interpreter detection.
+-- Disabling speeds up startup by .9s
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_python_provider = 0
+
 vim.opt.termguicolors = true
 
 -- This is here for the nvim-tree plugin, which requires disabling netrw.
