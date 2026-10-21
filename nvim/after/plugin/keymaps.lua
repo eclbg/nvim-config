@@ -141,7 +141,3 @@ keymap('n', '<leader>T', ":NvimTreeFindFile<CR>")
 -- Custom utils
 keymap('n', '<leader>ty', ":CopyPythonTestPath<CR>", { desc = 'Copy Python test path' })
 keymap('n', '<leader>tvy', ":CopyPythonTestPath verbose<CR>", { desc = 'Copy Python test path (verbose)' })
-
--- Agents 
-keymap('n', '<leader>pa', ":NewPromptForAmp<CR>")
-keymap('v', '<leader>pa', ":'<,'>NewPromptForAmp<CR>")
