@@ -216,7 +216,10 @@ return {
     "barrettruth/diffs.nvim",
     lazy = false,
     init = function()
-      vim.g.diffs = { integrations = { fugitive = true } }
+      vim.g.diffs = {
+        view = { prefix = false }, -- hide +/- and rely on line backgrounds
+        integrations = { fugitive = true },
+      }
     end,
   },
   {
