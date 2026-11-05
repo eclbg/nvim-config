@@ -212,6 +212,14 @@ return {
   "norcalli/nvim-colorizer.lua",
   "tpope/vim-fugitive",
   {
+    -- Treesitter syntax highlighting in fugitive diffs. Lazy-loads itself, so don't lazy-load it here.
+    "barrettruth/diffs.nvim",
+    lazy = false,
+    init = function()
+      vim.g.diffs = { integrations = { fugitive = true } }
+    end,
+  },
+  {
     "tpope/vim-rhubarb",
     dependencies = {
       "tpope/vim-fugitive"
