@@ -1,7 +1,10 @@
-set -euxo pipefail
-LAZY_LOCKFILES_BACKUP_DIR=./lazy-lockfile-backups
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_PATH="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+LAZY_LOCKFILES_BACKUP_DIR="$REPO_PATH/lazy-lockfile-backups"
 NVIM_APPNAME="${NVIM_APPNAME:-nvim}"
-NVIM_CONFIG_PATH=~/.config/$NVIM_APPNAME
+NVIM_CONFIG_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/$NVIM_APPNAME"
 USE_LOCKFILE=true
 
 while [ "$#" -gt 0 ]; do
@@ -12,24 +15,23 @@ while [ "$#" -gt 0 ]; do
 done
 
 # Backup the old lockfile
-mkdir -p $LAZY_LOCKFILES_BACKUP_DIR/$NVIM_APPNAME
+mkdir -p "$LAZY_LOCKFILES_BACKUP_DIR/$NVIM_APPNAME"
 if [ -f "$NVIM_CONFIG_PATH/lazy-lock.json" ]; then
-  cp "$NVIM_CONFIG_PATH/lazy-lock.json" "$LAZY_LOCKFILES_BACKUP_DIR/$NVIM_APPNAME/lazy-lock.json.backup.$(date +%F_%R)"
+  cp "$NVIM_CONFIG_PATH/lazy-lock.json" "$LAZY_LOCKFILES_BACKUP_DIR/$NVIM_APPNAME/lazy-lock.json.backup.$(date +%F_%H-%M-%S)"
 fi
 
 # Clear the nvim config directory
-rm -rf $NVIM_CONFIG_PATH
-mkdir $NVIM_CONFIG_PATH
-cp -r nvim/* $NVIM_CONFIG_PATH
+rm -rf "$NVIM_CONFIG_PATH"
+mkdir -p "$NVIM_CONFIG_PATH"
+cp -R "$REPO_PATH/nvim/." "$NVIM_CONFIG_PATH/"
 
-if [ "$USE_LOCKFILE" = true ]; then
-  # Use the lockfile from the repo to pin plugin versions
-  cp lazy-lock.json $NVIM_CONFIG_PATH/lazy-lock.json
-  NVIM_APPNAME="$NVIM_APPNAME" nvim --headless "+Lazy! install" "+Lazy! restore" +qa
-else
-  # Install latest plugin versions
-  NVIM_APPNAME="$NVIM_APPNAME" nvim --headless "+Lazy! install" +qa
+# Read pins from the working tree, not the active lockfile that Lazy may rewrite.
+NVIM_APPNAME="$NVIM_APPNAME" \
+  NVIM_INSTALL_LOCKFILE="$REPO_PATH/nvim/lazy-lock.json" \
+  NVIM_INSTALL_UPGRADE="$([ "$USE_LOCKFILE" = false ] && echo 1 || echo 0)" \
+  nvim --headless "+lua require('eclbg.install')" +qa
+
+# Only an explicit upgrade writes plugin versions back to the working tree.
+if [ "$USE_LOCKFILE" = false ]; then
+  cp "$NVIM_CONFIG_PATH/lazy-lock.json" "$REPO_PATH/nvim/lazy-lock.json"
 fi
-
-# Copy the new lockfile
-cp $NVIM_CONFIG_PATH/lazy-lock.json .
