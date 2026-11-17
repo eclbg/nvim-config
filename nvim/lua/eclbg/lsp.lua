@@ -357,7 +357,7 @@ local servers = {
     end,
   },
   clangd = {
-    cmd = { "/opt/homebrew/opt/llvm@18/bin/clangd" },
+    cmd = { "/opt/homebrew/opt/llvm/bin/clangd" },
     filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda', 'proto' },
     root_markers = { 'compile_commands.json', 'compile_flags.txt', '.git' },
   },
