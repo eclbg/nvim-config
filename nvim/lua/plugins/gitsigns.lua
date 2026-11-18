@@ -18,18 +18,22 @@ return {
           vim.keymap.set(mode, l, r, opts)
         end
 
-        -- Navigation
-        map('n', ']c', function()
-          if vim.wo.diff then return ']c' end
-          vim.schedule(function() gs.next_hunk() end)
-          return '<Ignore>'
-        end, { expr = true })
-
-        map('n', '[c', function()
-          if vim.wo.diff then return '[c' end
-          vim.schedule(function() gs.prev_hunk() end)
-          return '<Ignore>'
-        end, { expr = true })
+        -- Navigation (repeatable with nvim-next's ; and ,)
+        local function hunk_jump(direction, diff_key)
+          return function()
+            if vim.wo.diff then
+              vim.cmd.normal({ diff_key, bang = true })
+            else
+              gs.nav_hunk(direction)
+            end
+          end
+        end
+        local prev_hunk, next_hunk = require('nvim-next.move').make_repeatable_pair(
+          hunk_jump('prev', '[c'),
+          hunk_jump('next', ']c')
+        )
+        map('n', ']c', next_hunk, { desc = 'next hunk' })
+        map('n', '[c', prev_hunk, { desc = 'prev hunk' })
 
         -- Actions
         map({ 'n', 'v' }, '<leader>hs', ':Gitsigns stage_hunk<CR>')
