@@ -1,2 +1,4 @@
 lazy-lockfile-backups/*
 !lazy-lockfile-backups/.gitkeep
+*.un~
+nvim.log
