@@ -141,3 +141,20 @@ keymap('n', '<leader>T', ":NvimTreeFindFile<CR>")
 -- Custom utils
 keymap('n', '<leader>ty', ":CopyPythonTestPath<CR>", { desc = 'Copy Python test path' })
 keymap('n', '<leader>tvy', ":CopyPythonTestPath verbose<CR>", { desc = 'Copy Python test path (verbose)' })
+
+-- Yank a local link (full path and line, or line range in visual mode) to the clipboard
+local function yank_local_link()
+  local path = vim.fn.expand("%:p")
+  local link
+  if vim.fn.mode():match("[vV\22]") then
+    local s, e = vim.fn.line("v"), vim.fn.line(".")
+    if s > e then s, e = e, s end
+    link = s == e and ("%s:%d"):format(path, s) or ("%s:%d-%d"):format(path, s, e)
+    vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "n", false)
+  else
+    link = ("%s:%d"):format(path, vim.fn.line("."))
+  end
+  vim.fn.setreg("+", link)
+  vim.notify(link)
+end
+keymap({ "n", "v" }, "<leader>lly", yank_local_link, { desc = "Yank local link to current line(s)" })
