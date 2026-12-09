@@ -45,6 +45,8 @@ return {
               -- Arrow-free beginning/end shortcuts; Alt scrolling is used elsewhere.
               map({ "i", "n" }, "<C-a>", results_start)
               map({ "i", "n" }, "<C-e>", results_end)
+              -- Switch the preview between file contents and its aerial outline.
+              map({ "i", "n" }, "<C-o>", actions.cycle_previewers_next)
               return true
             end,
           },

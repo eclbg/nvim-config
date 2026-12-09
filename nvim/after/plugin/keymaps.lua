@@ -107,7 +107,14 @@ keymap("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
 -- Telescope
 local builtin = require("telescope.builtin")
 local extensions = require("telescope").extensions
-keymap('n', '<leader>ff', builtin.find_files, { desc = "Telescope: find_files" })
+keymap('n', '<leader>ff', function()
+  builtin.find_files({
+    previewer = {
+      require("telescope.config").values.file_previewer({}),
+      require("eclbg.telescope_outline").new(),
+    },
+  })
+end, { desc = "Telescope: find_files" })
 keymap('n', '<leader>fg', builtin.live_grep, { desc = "Telescope: live_grep" })
 keymap('n', '<leader>fd', builtin.diagnostics, { desc = "Telescope: diagnostics" })
 keymap('n', '<leader>fb', builtin.buffers, { desc = "Telescope: buffers" })
